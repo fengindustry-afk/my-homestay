@@ -45,21 +45,60 @@ export function isHall(room: RoomSeoInput): boolean {
     return /hall|dewan/i.test(room.type ?? "");
 }
 
-export function roomTitle(room: RoomSeoInput): string {
+// Locale of the page the copy appears on. Malay is the default (bare paths);
+// English is used under /en so the title and description match lang="en".
+export type SeoLocale = "ms" | "en";
+
+export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string {
     const title = oneLine(room.title);
     if (isHall(room)) {
+        if (locale === "en") {
+            return `${title}: Event Hall${room.guests ? ` for ${room.guests} Guests` : ""} in Banting`;
+        }
         return `${title}: Dewan Majlis${room.guests ? ` ${room.guests} Orang` : ""} di Banting`;
     }
     const type = oneLine(room.type ?? "");
+    const pool = poolEntries(room).length > 0;
+    if (locale === "en") {
+        return (
+            (type ? `${title}: ${type}` : title) +
+            (room.guests ? ` for ${room.guests} Guests` : "") +
+            (pool ? " with Swimming Pool" : "")
+        );
+    }
     return (
         (type ? `${title}: ${type}` : title) +
         (room.guests ? ` untuk ${room.guests} Orang` : "") +
-        (poolEntries(room).length ? " dengan Kolam Renang" : "")
+        (pool ? " dengan Kolam Renang" : "")
     );
 }
 
-export function roomDescription(room: RoomSeoInput): string {
+export function roomDescription(room: RoomSeoInput, locale: SeoLocale = "ms"): string {
     const price = room.price ? money(room.price) : null;
+    const pools = poolEntries(room);
+    if (locale === "en") {
+        if (isHall(room)) {
+            return clip(oneLine(
+                "Event hall in Banting for weddings, meetings and family days." +
+                (room.guests ? ` Fits ${room.guests} guests.` : "") +
+                (price ? ` From ${price}.` : "") +
+                " Book directly or message us on WhatsApp.",
+            ));
+        }
+        const details = [
+            room.beds ? `${room.beds} beds` : null,
+            room.baths ? `${room.baths} bathrooms` : null,
+            pools.length ? (pools.some((p) => /muslimah/i.test(p)) ? "Muslimah-friendly swimming pool" : "swimming pool") : null,
+        ].filter(Boolean);
+        return clip(oneLine(
+            `${oneLine(room.type ?? "") || "Homestay"} in Morib, Banting` +
+            (room.guests ? ` for ${room.guests} guests` : "") +
+            (details.length ? `: ${details.join(", ")}` : "") +
+            "." +
+            (price ? ` From ${price} a night.` : "") +
+            " Book directly or message us on WhatsApp.",
+        ));
+    }
     if (isHall(room)) {
         return clip(oneLine(
             "Dewan serbaguna di Banting untuk majlis kahwin, mesyuarat dan family day." +
@@ -68,7 +107,6 @@ export function roomDescription(room: RoomSeoInput): string {
             " Tempah terus atau WhatsApp kami.",
         ));
     }
-    const pools = poolEntries(room);
     const details = [
         room.beds ? `${room.beds} katil` : null,
         room.baths ? `${room.baths} bilik air` : null,
@@ -84,7 +122,7 @@ export function roomDescription(room: RoomSeoInput): string {
     ));
 }
 
-export function roomJsonLd(room: RoomSeoInput, photos: string[], siteUrl: string): object[] {
+export function roomJsonLd(room: RoomSeoInput, photos: string[], siteUrl: string, locale: SeoLocale = "ms"): object[] {
     const url = `${siteUrl}/homestay/${room.id}`;
     const hall = isHall(room);
     const amenities = amenityList(room);
@@ -93,7 +131,7 @@ export function roomJsonLd(room: RoomSeoInput, photos: string[], siteUrl: string
         "@type": hall ? "EventVenue" : "Accommodation",
         "@id": `${url}#place`,
         name: oneLine(room.title),
-        description: roomDescription(room),
+        description: roomDescription(room, locale),
         url,
         image: [...new Set([room.image, ...photos].filter((u): u is string => Boolean(u)))].slice(0, 6),
         containedInPlace: { "@id": `${siteUrl}/#lodging` },

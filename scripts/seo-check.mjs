@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const allowAt = args.indexOf("--allow");
 const allow = new Set(allowAt >= 0 ? (args[allowAt + 1] ?? "").split(",").filter(Boolean) : []);
 const positional = args.filter((a, i) => !a.startsWith("--") && !(allowAt >= 0 && i === allowAt + 1));
-const base = (positional[0] ?? "https://indahmoribhomestay.vercel.app").replace(/\/+$/, "");
+const base = (positional[0] ?? "https://indahmorib.com.my").replace(/\/+$/, "");
 
 const tally = { PASS: 0, WARN: 0, FAIL: 0 };
 

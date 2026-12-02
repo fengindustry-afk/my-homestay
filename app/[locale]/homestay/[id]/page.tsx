@@ -44,8 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   // The layout's title.template appends the brand; the OG title doesn't get it.
-  const title = roomTitle(room);
-  const description = roomDescription(room);
+  const title = roomTitle(room, locale);
+  const description = roomDescription(room, locale);
   const path = `/homestay/${id}`;
 
   return {
@@ -72,7 +72,7 @@ export default async function HomestayPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLd(roomJsonLd(room, photos, SITE_URL)) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(roomJsonLd(room, photos, SITE_URL, locale)) }}
       />
       <RoomDetail room={room} photos={photos} />
     </>

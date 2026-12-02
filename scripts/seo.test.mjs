@@ -20,7 +20,7 @@ const noPool = { id: 99, title: "Homestay 9", type: "Bungalow Unit", price: 300,
 const ALL = [h3, h4, h5, hall, noPool];
 
 test("SITE_URL is the production origin without a trailing slash", () => {
-    assert.equal(SITE_URL, "https://indahmoribhomestay.vercel.app");
+    assert.equal(SITE_URL, "https://indahmorib.com.my");
 });
 
 test("business name is spelled one way", () => {
@@ -213,4 +213,22 @@ test("ms.json and en.json have the same keys and placeholders", async () => {
     for (const k of ["checkin", "pool", "poolRules", "guests", "hall", "book", "deposit", "amenities", "location", "beach", "pets"]) {
         assert.ok(ms.get(`Faq.${k}.q`) && ms.get(`Faq.${k}.a`), `Faq.${k} missing`);
     }
+});
+
+test("English room copy under /en has no Malay words", () => {
+    const en = roomTitle(h5, "en");
+    assert.equal(en, "Homestay 5: Family Room for 10 Guests");
+    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home for 10 Guests with Swimming Pool");
+    assert.equal(roomTitle(hall, "en"), "Indah Morib Multipurpose Hall: Event Hall for 100 Guests in Banting");
+    for (const r of ALL) {
+        const text = `${roomTitle(r, "en")} ${roomDescription(r, "en")}`;
+        assert.doesNotMatch(text, /\b(untuk|orang|katil|bilik|kolam|Tempah|Dari|semalam|Dewan|di Morib)\b/);
+    }
+    assert.match(roomDescription(h3, "en"), /^Holiday Home in Morib, Banting for 10 guests: 5 beds, 4 bathrooms, Muslimah-friendly swimming pool\. From RM1,500 a night\./);
+});
+
+test("Malay is still the default for room copy", () => {
+    assert.equal(roomTitle(h5), roomTitle(h5, "ms"));
+    assert.equal(roomDescription(h3), roomDescription(h3, "ms"));
+    assert.match(roomDescription(h3), /Tempah terus atau WhatsApp kami\.$/);
 });
