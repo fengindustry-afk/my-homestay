@@ -34,11 +34,11 @@ test("waLink builds a wa.me link with the message URL-encoded", () => {
     );
 });
 
-test("unit title names type and capacity; the pool is in the description, not the title", () => {
+test("unit title names type and capacity", () => {
     assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang");
 });
 
-test("unit title trims the type and omits the pool when there is none", () => {
+test("unit title trims the type", () => {
     assert.equal(roomTitle(h4), "Homestay 4: Studio Unit, 3 Orang");
 });
 
