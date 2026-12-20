@@ -52,3 +52,7 @@ check_*.mjs
 debug_*.mjs
 tmp_*.mjs
 mock_*.mjs
+
+# Playwright output
+/test-results/
+/playwright-report/
