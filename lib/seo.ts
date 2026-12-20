@@ -86,8 +86,8 @@ export function roomDescription(room: RoomSeoInput, locale: SeoLocale = "ms"): s
             ));
         }
         const details = [
-            room.beds ? `${room.beds} beds` : null,
-            room.baths ? `${room.baths} bathrooms` : null,
+            room.beds ? `${room.beds} ${room.beds === 1 ? "bed" : "beds"}` : null,
+            room.baths ? `${room.baths} ${room.baths === 1 ? "bathroom" : "bathrooms"}` : null,
             pools.length ? (pools.some((p) => /muslimah/i.test(p)) ? "Muslimah-friendly swimming pool" : "swimming pool") : null,
         ].filter(Boolean);
         return clip(oneLine(
