@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESS, SITE_URL, waLink } from "../lib/site.ts";
-import { faqJsonLd, isHall, llmsBody, localeAlternates, lodgingJsonLd, pageTitle, roomDescription, roomJsonLd, roomTitle, toJsonLd, websiteJsonLd } from "../lib/seo.ts";
+import { faqJsonLd, isHall, llmsBody, localeAlternates, lodgingJsonLd, roomDescription, roomJsonLd, roomTitle, toJsonLd, websiteJsonLd } from "../lib/seo.ts";
 
 // Fixtures copied from rooms.json (the DB snapshot), images shortened.
 const h3 = { id: 6, title: "Homestay 3", type: "Holiday Home", price: 1500, beds: 5, baths: 4, guests: 10,
@@ -231,11 +231,4 @@ test("Malay is still the default for room copy", () => {
     assert.equal(roomTitle(h5), roomTitle(h5, "ms"));
     assert.equal(roomDescription(h3), roomDescription(h3, "ms"));
     assert.match(roomDescription(h3), /Tempah terus atau WhatsApp kami\.$/);
-});
-
-test("pageTitle keeps the brand suffix only when the whole title fits in 60 characters", () => {
-    const fits = "x".repeat(37); // 37 + 23 = 60
-    const long = "x".repeat(38); // 38 + 23 = 61
-    assert.equal(pageTitle(fits), fits);
-    assert.deepEqual(pageTitle(long), { absolute: long });
 });

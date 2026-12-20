@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import type { Room } from "@/components/RoomsSection";
 import { setRequestLocale } from "next-intl/server";
-import { localeAlternates, pageTitle, roomDescription, roomJsonLd, roomTitle, toJsonLd } from "@/lib/seo";
+import { localeAlternates, roomDescription, roomJsonLd, roomTitle, toJsonLd } from "@/lib/seo";
 import { BUSINESS, SITE_URL } from "@/lib/site";
 import RoomDetail from "./RoomDetail";
 
@@ -49,7 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = `/homestay/${id}`;
 
   return {
-    title: pageTitle(title),
+    // Inner pages carry no brand suffix (see tests/e2e/titles.spec.ts).
+    title: { absolute: title },
     description,
     alternates: localeAlternates(path, locale),
     openGraph: {

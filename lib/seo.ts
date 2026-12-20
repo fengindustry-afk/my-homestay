@@ -49,16 +49,6 @@ export function isHall(room: RoomSeoInput): boolean {
 // English is used under /en so the title and description match lang="en".
 export type SeoLocale = "ms" | "en";
 
-// Brand suffix Next's layout template adds to page titles (see app/[locale]/layout.tsx).
-export const TITLE_SUFFIX = " | Indah Morib Homestay";
-export const TITLE_MAX = 60;
-
-// Keep the brand suffix when the whole title fits in TITLE_MAX. Otherwise send the title
-// without it, so long titles are not cut off. The description still names the place.
-export function pageTitle(title: string): string | { absolute: string } {
-    return title.length + TITLE_SUFFIX.length <= TITLE_MAX ? title : { absolute: title };
-}
-
 export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string {
     const title = oneLine(room.title);
     if (isHall(room)) {

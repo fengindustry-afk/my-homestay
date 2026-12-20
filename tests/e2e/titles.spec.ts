@@ -31,3 +31,13 @@ test("/homestay/5 title names the pool in Malay", async ({ page }) => {
   await page.goto("/homestay/5");
   await expect(page).toHaveTitle(/Kolam Renang/);
 });
+
+// One brand rule for inner pages: rooms, the hall and the landing pages carry no
+// "| Indah Morib Homestay" suffix, so the titles are consistent and none is cut off.
+const BRAND_SUFFIX = "| Indah Morib Homestay";
+for (const path of PAGES) {
+  test(`${path} title has no brand suffix`, async ({ page }) => {
+    await page.goto(path);
+    expect(await page.title()).not.toContain(BRAND_SUFFIX);
+  });
+}
