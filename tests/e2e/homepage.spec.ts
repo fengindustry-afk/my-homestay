@@ -10,13 +10,18 @@ test("/en renders the hero headline and main navigation", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
 });
 
-// KNOWN BUG: /ms and / redirect to each other (ERR_TOO_MANY_REDIRECTS).
-// Reproduce: curl -D - http://127.0.0.1:3300/ms  ->  307 location: /
-// Remove test.fixme once the locale middleware (middleware.ts, i18n/routing.ts) is fixed.
-test.fixme("/ms renders the hero headline and main navigation", async ({ page }) => {
+// /ms is a duplicate of / (the default locale). It must answer with a permanent redirect.
+test("/ms answers 308 permanently to /", async ({ request }) => {
+  const res = await request.get("/ms", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toMatch(/\/$/);
+});
+
+test("/ms renders the hero headline and main navigation after the redirect", async ({ page }) => {
   const response = await page.goto("/ms");
   expect(response?.status()).toBe(200);
   await expect(page.locator("h1")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Navigasi utama" })).toBeVisible();
 });
 
 // ponytail: allowlist only the analytics hosts that the CSP blocks today.
