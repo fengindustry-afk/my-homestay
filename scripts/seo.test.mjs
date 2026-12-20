@@ -34,16 +34,16 @@ test("waLink builds a wa.me link with the message URL-encoded", () => {
     );
 });
 
-test("unit title names type, capacity and swimming pool", () => {
-    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home untuk 10 Orang dengan Kolam Renang");
+test("unit title names type and capacity; the pool is in the description, not the title", () => {
+    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang");
 });
 
 test("unit title trims the type and omits the pool when there is none", () => {
-    assert.equal(roomTitle(h4), "Homestay 4: Studio Unit untuk 3 Orang");
+    assert.equal(roomTitle(h4), "Homestay 4: Studio Unit, 3 Orang");
 });
 
 test("unit title without a type keeps the room name as the head", () => {
-    assert.equal(roomTitle({ ...h5, type: "  " }), "Homestay 5 untuk 10 Orang");
+    assert.equal(roomTitle({ ...h5, type: "  " }), "Homestay 5, 10 Orang");
 });
 
 test("hall title names the dewan and its capacity", () => {
@@ -56,7 +56,7 @@ test("isHall is true only for the event hall", () => {
 });
 
 test("a pool table or 'No Pool' never counts as a swimming pool", () => {
-    assert.equal(roomTitle(noPool), "Homestay 9: Bungalow Unit untuk 4 Orang");
+    assert.equal(roomTitle(noPool), "Homestay 9: Bungalow Unit, 4 Orang");
     assert.doesNotMatch(roomDescription(noPool), /kolam/i);
     const names = roomJsonLd(noPool, [], SITE_URL)[0].amenityFeature.map((f) => f.name);
     assert.ok(!names.includes("No Pool"));
@@ -217,8 +217,8 @@ test("ms.json and en.json have the same keys and placeholders", async () => {
 
 test("English room copy under /en has no Malay words", () => {
     const en = roomTitle(h5, "en");
-    assert.equal(en, "Homestay 5: Family Room for 10 Guests");
-    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home for 10 Guests with Swimming Pool");
+    assert.equal(en, "Homestay 5: Family Room, 10 Guests");
+    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home, 10 Guests");
     assert.equal(roomTitle(hall, "en"), "Indah Morib Multipurpose Hall: Event Hall for 100 Guests in Banting");
     for (const r of ALL) {
         const text = `${roomTitle(r, "en")} ${roomDescription(r, "en")}`;

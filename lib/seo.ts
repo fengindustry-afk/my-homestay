@@ -57,20 +57,13 @@ export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string 
         }
         return `${title}: Dewan Majlis${room.guests ? ` ${room.guests} Orang` : ""} di Banting`;
     }
+    // Kept short so the page title fits in 60 characters with the brand suffix.
+    // The pool is still named in the description.
     const type = oneLine(room.type ?? "");
-    const pool = poolEntries(room).length > 0;
     if (locale === "en") {
-        return (
-            (type ? `${title}: ${type}` : title) +
-            (room.guests ? ` for ${room.guests} Guests` : "") +
-            (pool ? " with Swimming Pool" : "")
-        );
+        return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Guests` : "");
     }
-    return (
-        (type ? `${title}: ${type}` : title) +
-        (room.guests ? ` untuk ${room.guests} Orang` : "") +
-        (pool ? " dengan Kolam Renang" : "")
-    );
+    return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Orang` : "");
 }
 
 export function roomDescription(room: RoomSeoInput, locale: SeoLocale = "ms"): string {
