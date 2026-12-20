@@ -44,6 +44,8 @@ for (const { path, lang, canonical, ogDescription } of PAGES) {
 
   test(`${path} gives every image an alt attribute`, async ({ page }) => {
     await page.goto(path);
+    // Guard against a vacuous pass on a page with no images at all.
+    expect(await page.locator("img").count()).toBeGreaterThan(0);
     expect(await page.locator("img:not([alt])").count()).toBe(0);
   });
 }

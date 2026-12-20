@@ -11,10 +11,16 @@ test("/en renders the hero headline and main navigation", async ({ page }) => {
 });
 
 // /ms is a duplicate of / (the default locale). It must answer with a permanent redirect.
-test("/ms answers 308 permanently to /", async ({ request }) => {
+test("/ms answers 308 permanently to exactly /", async ({ request }) => {
   const res = await request.get("/ms", { maxRedirects: 0 });
   expect(res.status()).toBe(308);
-  expect(res.headers()["location"]).toMatch(/\/$/);
+  expect(res.headers()["location"]).toBe("/");
+});
+
+test("/ms/family-day answers 308 permanently to exactly /family-day", async ({ request }) => {
+  const res = await request.get("/ms/family-day", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers()["location"]).toBe("/family-day");
 });
 
 test("/ms renders the hero headline and main navigation after the redirect", async ({ page }) => {
