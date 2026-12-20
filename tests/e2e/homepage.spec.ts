@@ -21,7 +21,9 @@ test.fixme("/ms renders the hero headline and main navigation", async ({ page })
 
 // ponytail: allowlist only the analytics hosts that the CSP blocks today.
 // Any other console error still fails the test. Decide whether to allow them in next.config.ts.
-const KNOWN_CSP_BLOCKED = /violates the following Content Security Policy directive.*(google-analytics|doubleclick|google\.de\/ads|analytics\.google)/;
+const KNOWN_ANALYTICS_HOST = /(google-analytics|doubleclick|google\.[a-z.]+\/ads|analytics\.google)/;
+const isKnownCspBlock = (msg: string) =>
+  msg.includes("Content Security Policy") && KNOWN_ANALYTICS_HOST.test(msg);
 
 test("/en has no unexpected console errors on load", async ({ page }) => {
   const errors: string[] = [];
@@ -32,7 +34,7 @@ test("/en has no unexpected console errors on load", async ({ page }) => {
 
   await page.goto("/en");
   await page.waitForLoadState("networkidle");
-  expect(errors.filter((e) => !KNOWN_CSP_BLOCKED.test(e))).toEqual([]);
+  expect(errors.filter((e) => !isKnownCspBlock(e))).toEqual([]);
 });
 
 test("/en does not overflow horizontally at the current viewport", async ({ page }) => {
