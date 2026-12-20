@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { robots: { index: false, follow: false } };
   }
 
-  // The layout's title.template appends the brand; the OG title doesn't get it.
+  // <title> is sent without the brand (below); the OG title keeps it.
   const title = roomTitle(room, locale);
   const description = roomDescription(room, locale);
   const path = `/homestay/${id}`;

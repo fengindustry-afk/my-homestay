@@ -58,17 +58,12 @@ export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string 
         }
         return `${title}: Dewan Majlis${room.guests ? `, ${room.guests} Orang` : ""}`;
     }
+    // Kept short so the title fits in 60 characters. The pool is named in the description.
     const type = oneLine(room.type ?? "");
     if (locale === "en") {
-        return (
-            (type ? `${title}: ${type}` : title) +
-            (room.guests ? `, ${room.guests} Guests` : "")
-        );
+        return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Guests` : "");
     }
-    return (
-        (type ? `${title}: ${type}` : title) +
-        (room.guests ? `, ${room.guests} Orang` : "")
-    );
+    return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Orang` : "");
 }
 
 export function roomDescription(room: RoomSeoInput, locale: SeoLocale = "ms"): string {

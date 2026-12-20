@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-// Seam: the <title> a crawler reads. Next adds " | Indah Morib Homestay" (23 chars) to each one,
-// and search results show about 60 characters, so the whole title must fit in 60.
+// Seam: the <title> a crawler reads. Inner pages send absolute titles with no brand suffix,
+// so the title itself must fit in 60 characters (search results show about 60).
 const MAX_TITLE = 60;
 
 const ROOMS = [3, 4, 5, 6, 12, 13] as const;
@@ -24,13 +24,21 @@ for (const path of PAGES) {
 // The pool name stays out of titles, so they stay short. It is still in the description.
 test("/en/homestay/5 title does not name the pool", async ({ page }) => {
   await page.goto("/en/homestay/5");
-  await expect(page).not.toHaveTitle(/Swimming Pool/);
+  await expect(page).toHaveTitle(/^Homestay 2: Bungalow Unit, 4 Guests$/);
 });
 
 test("/homestay/5 title does not name the pool in Malay", async ({ page }) => {
   await page.goto("/homestay/5");
-  await expect(page).not.toHaveTitle(/Kolam Renang/);
+  await expect(page).toHaveTitle(/^Homestay 2: Bungalow Unit, 4 Orang$/);
 });
+
+// The homepages keep their own brand in <title>.
+for (const path of ["/", "/en"]) {
+  test(`${path} title names the brand`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/Indah Morib Homestay/);
+  });
+}
 
 // One brand rule for inner pages: rooms, the hall and the landing pages carry no
 // "| Indah Morib Homestay" suffix, so the titles are consistent and none is cut off.
