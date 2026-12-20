@@ -59,18 +59,15 @@ export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string 
         return `${title}: Dewan Majlis${room.guests ? `, ${room.guests} Orang` : ""}`;
     }
     const type = oneLine(room.type ?? "");
-    const pool = poolEntries(room).length > 0;
     if (locale === "en") {
         return (
             (type ? `${title}: ${type}` : title) +
-            (room.guests ? `, ${room.guests} Guests` : "") +
-            (pool ? " with Swimming Pool" : "")
+            (room.guests ? `, ${room.guests} Guests` : "")
         );
     }
     return (
         (type ? `${title}: ${type}` : title) +
-        (room.guests ? `, ${room.guests} Orang` : "") +
-        (pool ? " dengan Kolam Renang" : "")
+        (room.guests ? `, ${room.guests} Orang` : "")
     );
 }
 

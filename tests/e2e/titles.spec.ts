@@ -21,15 +21,15 @@ for (const path of PAGES) {
   });
 }
 
-// The pool is named in the title for pool rooms again. Room 5 and 6 have a pool.
-test("/en/homestay/5 title names the swimming pool", async ({ page }) => {
+// The pool name stays out of titles, so they stay short. It is still in the description.
+test("/en/homestay/5 title does not name the pool", async ({ page }) => {
   await page.goto("/en/homestay/5");
-  await expect(page).toHaveTitle(/Swimming Pool/);
+  await expect(page).not.toHaveTitle(/Swimming Pool/);
 });
 
-test("/homestay/5 title names the pool in Malay", async ({ page }) => {
+test("/homestay/5 title does not name the pool in Malay", async ({ page }) => {
   await page.goto("/homestay/5");
-  await expect(page).toHaveTitle(/Kolam Renang/);
+  await expect(page).not.toHaveTitle(/Kolam Renang/);
 });
 
 // One brand rule for inner pages: rooms, the hall and the landing pages carry no

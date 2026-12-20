@@ -34,8 +34,8 @@ test("waLink builds a wa.me link with the message URL-encoded", () => {
     );
 });
 
-test("unit title names type, capacity and swimming pool", () => {
-    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang dengan Kolam Renang");
+test("unit title names type and capacity, not the pool", () => {
+    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang");
 });
 
 test("unit title trims the type", () => {
@@ -218,7 +218,7 @@ test("ms.json and en.json have the same keys and placeholders", async () => {
 test("English room copy under /en has no Malay words", () => {
     const en = roomTitle(h5, "en");
     assert.equal(en, "Homestay 5: Family Room, 10 Guests");
-    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home, 10 Guests with Swimming Pool");
+    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home, 10 Guests");
     assert.equal(roomTitle(hall, "en"), "Indah Morib Multipurpose Hall: Event Hall, 100 Guests");
     for (const r of ALL) {
         const text = `${roomTitle(r, "en")} ${roomDescription(r, "en")}`;
