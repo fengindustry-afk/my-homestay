@@ -87,8 +87,8 @@ export default function RoomsSection({ initialRooms, filterCriteria, onSearch, o
                 setBookedRoomIds(
                     new Set(
                         (bookings ?? [])
-                            .filter((b: any) => BLOCKING_STATUSES.includes(b.payment_status) && !b.unit_name)
-                            .map((b: any) => b.room_id as number)
+                            .filter((b: { payment_status: string; unit_name: string | null }) => BLOCKING_STATUSES.includes(b.payment_status) && !b.unit_name)
+                            .map((b: { room_id: number }) => b.room_id)
                     )
                 );
             })
