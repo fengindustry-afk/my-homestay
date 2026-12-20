@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // and search results show about 60 characters, so the whole title must fit in 60.
 const MAX_TITLE = 60;
 
-const ROOMS = [3, 4, 5, 6, 12] as const; // room 13 is the multipurpose hall, see the fixme below
+const ROOMS = [3, 4, 5, 6, 12, 13] as const;
 const PAGES = [
   ...ROOMS.flatMap((id) => [`/homestay/${id}`, `/en/homestay/${id}`]),
   "/family-day",
@@ -21,14 +21,13 @@ for (const path of PAGES) {
   });
 }
 
-// Open decision for the user: the hall's own name ("Indah Morib Multipurpose Hall", 29 chars) plus
-// the 23-char brand suffix leaves 8 characters. A short qualifier still fits (for example
-// "Indah Morib Multipurpose Hall: Dewan", 59 chars with the suffix), but the guest count and the
-// place do not. Showing them needs either a shorter room name or dropping the brand suffix.
-for (const path of ["/homestay/13", "/en/homestay/13"]) {
-  test.fixme(`${path} hall title fits in ${MAX_TITLE} characters (open: hall naming decision)`, async ({ page }) => {
-    await page.goto(path);
-    const title = await page.title();
-    expect(title.length, title).toBeLessThanOrEqual(MAX_TITLE);
-  });
-}
+// The pool is named in the title for pool rooms again. Room 5 and 6 have a pool.
+test("/en/homestay/5 title names the swimming pool", async ({ page }) => {
+  await page.goto("/en/homestay/5");
+  await expect(page).toHaveTitle(/Swimming Pool/);
+});
+
+test("/homestay/5 title names the pool in Malay", async ({ page }) => {
+  await page.goto("/homestay/5");
+  await expect(page).toHaveTitle(/Kolam Renang/);
+});

@@ -49,21 +49,39 @@ export function isHall(room: RoomSeoInput): boolean {
 // English is used under /en so the title and description match lang="en".
 export type SeoLocale = "ms" | "en";
 
+// Brand suffix Next's layout template adds to page titles (see app/[locale]/layout.tsx).
+export const TITLE_SUFFIX = " | Indah Morib Homestay";
+export const TITLE_MAX = 60;
+
+// Keep the brand suffix when the whole title fits in TITLE_MAX. Otherwise send the title
+// without it, so long titles are not cut off. The description still names the place.
+export function pageTitle(title: string): string | { absolute: string } {
+    return title.length + TITLE_SUFFIX.length <= TITLE_MAX ? title : { absolute: title };
+}
+
 export function roomTitle(room: RoomSeoInput, locale: SeoLocale = "ms"): string {
     const title = oneLine(room.title);
     if (isHall(room)) {
+        // "in Banting" is left out so the title fits; the description names the place.
         if (locale === "en") {
-            return `${title}: Event Hall${room.guests ? ` for ${room.guests} Guests` : ""} in Banting`;
+            return `${title}: Event Hall${room.guests ? `, ${room.guests} Guests` : ""}`;
         }
-        return `${title}: Dewan Majlis${room.guests ? ` ${room.guests} Orang` : ""} di Banting`;
+        return `${title}: Dewan Majlis${room.guests ? `, ${room.guests} Orang` : ""}`;
     }
-    // Kept short so the page title fits in 60 characters with the brand suffix.
-    // The pool is still named in the description.
     const type = oneLine(room.type ?? "");
+    const pool = poolEntries(room).length > 0;
     if (locale === "en") {
-        return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Guests` : "");
+        return (
+            (type ? `${title}: ${type}` : title) +
+            (room.guests ? `, ${room.guests} Guests` : "") +
+            (pool ? " with Swimming Pool" : "")
+        );
     }
-    return (type ? `${title}: ${type}` : title) + (room.guests ? `, ${room.guests} Orang` : "");
+    return (
+        (type ? `${title}: ${type}` : title) +
+        (room.guests ? `, ${room.guests} Orang` : "") +
+        (pool ? " dengan Kolam Renang" : "")
+    );
 }
 
 export function roomDescription(room: RoomSeoInput, locale: SeoLocale = "ms"): string {

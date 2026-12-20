@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BUSINESS, SITE_URL, waLink } from "../lib/site.ts";
-import { faqJsonLd, isHall, llmsBody, localeAlternates, lodgingJsonLd, roomDescription, roomJsonLd, roomTitle, toJsonLd, websiteJsonLd } from "../lib/seo.ts";
+import { faqJsonLd, isHall, llmsBody, localeAlternates, lodgingJsonLd, pageTitle, roomDescription, roomJsonLd, roomTitle, toJsonLd, websiteJsonLd } from "../lib/seo.ts";
 
 // Fixtures copied from rooms.json (the DB snapshot), images shortened.
 const h3 = { id: 6, title: "Homestay 3", type: "Holiday Home", price: 1500, beds: 5, baths: 4, guests: 10,
@@ -34,8 +34,8 @@ test("waLink builds a wa.me link with the message URL-encoded", () => {
     );
 });
 
-test("unit title names type and capacity", () => {
-    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang");
+test("unit title names type, capacity and swimming pool", () => {
+    assert.equal(roomTitle(h3), "Homestay 3: Holiday Home, 10 Orang dengan Kolam Renang");
 });
 
 test("unit title trims the type", () => {
@@ -47,7 +47,7 @@ test("unit title without a type keeps the room name as the head", () => {
 });
 
 test("hall title names the dewan and its capacity", () => {
-    assert.equal(roomTitle(hall), "Indah Morib Multipurpose Hall: Dewan Majlis 100 Orang di Banting");
+    assert.equal(roomTitle(hall), "Indah Morib Multipurpose Hall: Dewan Majlis, 100 Orang");
 });
 
 test("isHall is true only for the event hall", () => {
@@ -218,8 +218,8 @@ test("ms.json and en.json have the same keys and placeholders", async () => {
 test("English room copy under /en has no Malay words", () => {
     const en = roomTitle(h5, "en");
     assert.equal(en, "Homestay 5: Family Room, 10 Guests");
-    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home, 10 Guests");
-    assert.equal(roomTitle(hall, "en"), "Indah Morib Multipurpose Hall: Event Hall for 100 Guests in Banting");
+    assert.equal(roomTitle(h3, "en"), "Homestay 3: Holiday Home, 10 Guests with Swimming Pool");
+    assert.equal(roomTitle(hall, "en"), "Indah Morib Multipurpose Hall: Event Hall, 100 Guests");
     for (const r of ALL) {
         const text = `${roomTitle(r, "en")} ${roomDescription(r, "en")}`;
         assert.doesNotMatch(text, /\b(untuk|orang|katil|bilik|kolam|Tempah|Dari|semalam|Dewan|di Morib)\b/);
@@ -231,4 +231,11 @@ test("Malay is still the default for room copy", () => {
     assert.equal(roomTitle(h5), roomTitle(h5, "ms"));
     assert.equal(roomDescription(h3), roomDescription(h3, "ms"));
     assert.match(roomDescription(h3), /Tempah terus atau WhatsApp kami\.$/);
+});
+
+test("pageTitle keeps the brand suffix only when the whole title fits in 60 characters", () => {
+    const fits = "x".repeat(37); // 37 + 23 = 60
+    const long = "x".repeat(38); // 38 + 23 = 61
+    assert.equal(pageTitle(fits), fits);
+    assert.deepEqual(pageTitle(long), { absolute: long });
 });
