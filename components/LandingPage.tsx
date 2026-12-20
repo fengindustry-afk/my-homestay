@@ -35,7 +35,7 @@ export async function landingMetadata(kind: LandingKind, locale: "ms" | "en") {
         title: { absolute: t("title") },
         description: t("description"),
         alternates,
-        openGraph: { title: `${t("title")} | ${BUSINESS.name}`, description: t("description"), url: alternates.canonical, images: [LANDING[kind].image] },
+        openGraph: { title: t("title"), siteName: BUSINESS.name, description: t("description"), url: alternates.canonical, images: [LANDING[kind].image] },
     };
 }
 

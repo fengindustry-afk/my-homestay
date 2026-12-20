@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { robots: { index: false, follow: false } };
   }
 
-  // <title> is sent without the brand (below); the OG title keeps it.
+  // Inner pages send title without the brand; the OG title matches it and og:site_name names the brand.
   const title = roomTitle(room, locale);
   const description = roomDescription(room, locale);
   const path = `/homestay/${id}`;
@@ -54,7 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: localeAlternates(path, locale),
     openGraph: {
-      title: `${title} | ${BUSINESS.name}`,
+      title,
+      siteName: BUSINESS.name,
       description,
       url: localeAlternates(path, locale).canonical,
       images: room.image ? [room.image] : undefined,

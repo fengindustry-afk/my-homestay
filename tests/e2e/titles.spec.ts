@@ -49,3 +49,13 @@ for (const path of PAGES) {
     expect(await page.title()).not.toContain(BRAND_SUFFIX);
   });
 }
+
+// Open Graph title matches <title> on inner pages, so shared links and tabs agree.
+// The brand is named once per page: og:site_name carries it in OG.
+for (const path of PAGES) {
+  test(`${path} og:title matches <title>`, async ({ page }) => {
+    await page.goto(path);
+    const title = await page.title();
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
+  });
+}
