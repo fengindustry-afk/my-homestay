@@ -50,7 +50,7 @@ export const NEARBY_PLACES: NearbyPlace[] = [
     summary: "Easy hike of 1 to 1.5 hours to the 1976 lighthouse. Tandem paragliding from the lighthouse base.",
     location: "Banting. Trail starts near Masjid Al-Muttaqin, Kampung Permatang Pasir",
     distance: "about 20 min drive",
-    image: "https://www.visitselangor.com/wp-content/uploads/bukit-jugra-lighthouse.jpg",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Jugra_Hill_3.jpg/960px-Jugra_Hill_3.jpg",
     verified: true,
   },
   {
