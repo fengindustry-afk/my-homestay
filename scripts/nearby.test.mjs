@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { NEARBY_PLACES } from "../lib/nearby-places.ts";
+import { NEARBY_PLACES, placeMapUrl, nearbyItemListJsonLd } from "../lib/nearby-places.ts";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
@@ -12,6 +12,10 @@ test("every nearby place has a name, summary, location and drive time", () => {
       assert.ok(p[field] && p[field].trim().length > 0, p.name + " is missing " + field);
     }
   }
+});
+
+test("every nearby place has a photo; places without one are not listed", () => {
+  for (const p of NEARBY_PLACES) assert.ok(p.image, p.name + " has no photo");
 });
 
 test("the list covers both places to eat and places to go", () => {
@@ -40,4 +44,20 @@ test("the nearby page has its own Nearby copy in both message files", () => {
     const json = JSON.parse(read(f));
     assert.ok(json.Nearby && json.Nearby.title && json.Nearby.h1 && json.Nearby.draft, f + " has no Nearby namespace");
   }
+});
+
+test("placeMapUrl opens a Google Maps search for the place and its location", () => {
+  const url = new URL(placeMapUrl({ name: "Bukit Jugra", location: "Banting, Selangor" }));
+  assert.equal(url.origin + url.pathname, "https://www.google.com/maps/search/");
+  assert.equal(url.searchParams.get("api"), "1");
+  assert.equal(url.searchParams.get("query"), "Bukit Jugra, Banting, Selangor");
+});
+
+test("nearbyItemListJsonLd lists every place once, in order, with no rating markup", () => {
+  const ld = nearbyItemListJsonLd(NEARBY_PLACES, "https://indahmorib.com.my/nearby");
+  assert.equal(ld["@type"], "ItemList");
+  assert.equal(ld.numberOfItems, NEARBY_PLACES.length);
+  assert.deepEqual(ld.itemListElement.map((i) => i.position), NEARBY_PLACES.map((_, i) => i + 1));
+  assert.equal(JSON.stringify(ld).includes("aggregateRating"), false);
+  assert.equal(JSON.stringify(ld).includes('"review"'), false);
 });

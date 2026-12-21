@@ -11,6 +11,8 @@ const PAGES = [
   "/en/family-day",
   "/dewan-majlis-banting",
   "/en/dewan-majlis-banting",
+  "/nearby",
+  "/en/nearby",
 ];
 
 for (const path of PAGES) {

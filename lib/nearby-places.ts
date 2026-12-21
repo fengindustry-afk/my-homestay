@@ -4,28 +4,12 @@ export type NearbyPlace = {
   summary: string;
   location: string;
   distance: string; // drive time from IndahMorib; estimate until checked on Google Maps
-  image?: string; // source page image; check licence before publishing
+  image: string; // photo on the card; every listed place has one
   verified: boolean; // true = summary and location confirmed by an official or two sources
 };
 
 // Sources: visitselangor.com, thestar.com.my, en.wikipedia.org, lonelyplanet.com, uk.trip.com (see the research notes).
 export const NEARBY_PLACES: NearbyPlace[] = [
-  {
-    name: "Golden Sea Restaurant Morib",
-    kind: "eat",
-    summary: "Covered beachside seafood. Reviewers praise taro pot and stir-fried sweet potato leaves.",
-    location: "Kanchong Laut, Banting (one listing says Kampung Endah)",
-    distance: "about 7 min drive",
-    verified: false,
-  },
-  {
-    name: "Pantai Morib food stalls",
-    kind: "eat",
-    summary: "Grilled fish, prawns and crab fritters. Reviews are mixed, so choose busy stalls. Named stall: Taman Selera Seaside.",
-    location: "Pantai Morib beachfront",
-    distance: "beachfront",
-    verified: false,
-  },
   {
     name: "Tanjung Sepat seafood, Lover's Bridge",
     kind: "eat",
@@ -72,14 +56,6 @@ export const NEARBY_PLACES: NearbyPlace[] = [
     verified: true,
   },
   {
-    name: "Kuan Wellness Eco Park",
-    kind: "fun",
-    summary: "Bird's nest-themed eco park with a swiftlet house and fruit farms. Opening days differ by source, so confirm before visiting.",
-    location: "Lot 408, Jalan Tanjung Layang, Tanjung Sepat, about 75 min from KL",
-    distance: "about 25 to 30 min drive",
-    verified: false,
-  },
-  {
     name: "Mah Meri Cultural Village, Pulau Carey",
     kind: "fun",
     summary: "Orang Asli village with woodcarving and ritual masks. Entry fee differs by source (RM5 or RM20). Call ahead.",
@@ -89,3 +65,28 @@ export const NEARBY_PLACES: NearbyPlace[] = [
     verified: true,
   },
 ];
+
+// Google Maps search for a place. Used as the link on each card.
+export function placeMapUrl(place: Pick<NearbyPlace, "name" | "location">): string {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place.name + ", " + place.location);
+}
+
+// Schema.org ItemList for the page. Only fields we have: no ratings, no reviews.
+export function nearbyItemListJsonLd(places: NearbyPlace[], pageUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url: pageUrl,
+    numberOfItems: places.length,
+    itemListElement: places.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": p.kind === "eat" ? "FoodEstablishment" : "TouristAttraction",
+        name: p.name,
+        address: p.location,
+        ...(p.image ? { image: p.image } : {}),
+      },
+    })),
+  };
+}
