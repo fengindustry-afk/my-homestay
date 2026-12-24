@@ -63,3 +63,7 @@ docs/_superseded/
 # Playwright output
 /test-results/
 /playwright-report/
+
+# local-only Playwright harness (not for the repo)
+/playwright.config.ts
+/tests/e2e/
