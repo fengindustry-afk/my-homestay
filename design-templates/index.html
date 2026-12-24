@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indah Morib Homestay | Ten design directions</title>
+<meta name="description" content="Ten homepage design templates to compare for Indah Morib Homestay.">
+<link rel="icon" href="../public/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap">
+<style>
+/* Hallmark · shape: Contact Sheet · genre: editorial · theme: custom · job: compare · idea: "ten different pages have to be judged side by side, so this page stays quiet and shows each one on a computer and on a phone" · vibe: "plain desk, ten prints laid out"
+ * paper: oklch(97% 0.003 250) · accent: oklch(25% 0.015 250) · display: Onest · body: Onest · hero: a short head directly over the first pair of prints · nav: none, the sheet is the navigation · footer: one closing note · imagery: screenshots of the templates · signature: each direction shown as a computer and phone pair
+ * axes: light/grotesk/neutral · posture: Restrained, the prints carry the colour · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V3 · weakest: V, the sheet repeats one figure on purpose so that only the templates differ */
+/* Hallmark · waive 83 · this page exists to compare screenshots of ten templates · the prints are the content and shrinking them would defeat the comparison */
+/* Hallmark · waive 23 · the dark area measured is inside the screenshots · Open Gate and Book First are prints on a computer and a phone, not painted accent */
+/* Hallmark · waive 59 · the head sits close over the prints on purpose · the first two directions must be visible on the first screen for comparing */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.375rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem); --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 4rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --tracking-display: -0.02em; --radius: 0px; --radius-btn: 0px;
+  --color-paper: oklch(97% 0.003 250); --color-paper-2: oklch(92% 0.005 250); --color-ink: oklch(25% 0.015 250); --color-ink-2: oklch(38% 0.015 250); --color-muted: oklch(47% 0.015 250); --color-rule: oklch(80% 0.008 250);
+  --color-accent: oklch(25% 0.015 250); --color-accent-2: oklch(38% 0.015 250); --color-accent-ink: oklch(97% 0.003 250); --color-focus: oklch(45% 0.16 250);
+  --font-display: "Onest", "Segoe UI", sans-serif; --font-body: "Onest", "Segoe UI", sans-serif; --weight-display: 700; --tracking-display: -0.035em; --radius-btn: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.08; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, figure, ul, ol, dl, dd, fieldset { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+figcaption, small { font-size: var(--text-sm); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-sm) var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.lang { display: none; min-height: 44px; min-width: 44px; padding: var(--space-xs); border: 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.js .lang { display: inline-block; }
+.lang:hover { text-decoration-thickness: 2px; }
+.lang:active { transform: translateY(1px); }
+.head .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; padding-block: var(--space-2xl) var(--space-xl); }
+.head h1 { font-size: var(--text-display); }
+.head .container > div { display: grid; gap: var(--space-md); justify-items: start; }
+.sheet { padding-bottom: var(--section-gap); }
+.sheet ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3xl) var(--gap-columns); }
+.sheet a { display: grid; gap: var(--space-md); text-decoration: none; }
+.pair { display: grid; grid-template-columns: minmax(0, 1600fr) minmax(0, 462fr); gap: var(--space-xs); }
+.pair img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; outline: 1px solid var(--color-rule); }
+.sheet h2 { font-size: var(--text-section); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 0.14em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.sheet a:hover h2 { text-decoration-color: currentColor; }
+.sheet a:active h2 { text-decoration-color: var(--color-muted); }
+.sheet .what { font-size: var(--text-lead); line-height: 1.4; max-width: 42ch; }
+.sheet .from { color: var(--color-muted); max-width: 52ch; }
+.end { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
+.end p { max-width: 60ch; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 60rem) { .head .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .sheet ol { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); } }
+</style>
+</head>
+<body>
+<main>
+<section class="head"><div class="container"><h1>Ten directions for Indah Morib</h1><div><p class="lead">Each is a full homepage in Malay, with an English switch.</p><a class="btn" href="t01-gerbang.html">Open the first</a></div></div></section>
+<section class="sheet"><div class="container"><ol>
+<li><a href="t01-gerbang.html"><span class="pair"><img src="thumbs/t01.jpg" alt="Open Gate on a computer" width="960" height="600"><img src="thumbs/t01-m.jpg" alt="Open Gate on a phone" width="332" height="719"></span><h2>1. Open Gate</h2><p class="what">The pool photo runs into a timber panel. Menu, words, one button.</p><p class="from">Aman: photograph first, almost no navigation</p></a></li>
+<li><a href="t02-tempah-dahulu.html"><span class="pair"><img src="thumbs/t02.jpg" alt="Book First on a computer" width="960" height="600"><img src="thumbs/t02-m.jpg" alt="Book First on a phone" width="332" height="719"></span><h2>2. Book First</h2><p class="what">The booking bar is the hero, and it follows you down the page.</p><p class="from">Soneva and Casa Cook: a booking bar always in reach</p></a></li>
+<li><a href="t03-senarai-harga.html"><span class="pair"><img src="thumbs/t03.jpg" alt="Price List on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t03-m.jpg" alt="Price List on a phone" width="332" height="719" loading="lazy"></span><h2>3. Price List</h2><p class="what">Five homestays and five prices fill the first screen. Tap a row for details.</p><p class="from">Hoshinoya and Treehotel: every room with its starting price</p></a></li>
+<li><a href="t04-dua-pintu.html"><span class="pair"><img src="thumbs/t04.jpg" alt="Two Doors on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t04-m.jpg" alt="Two Doors on a phone" width="332" height="719" loading="lazy"></span><h2>4. Two Doors</h2><p class="what">Stay or celebrate. Two lanes answer the same questions side by side.</p><p class="from">Nihi: a hero split into separate journeys</p></a></li>
+<li><a href="t05-berapa-orang.html"><span class="pair"><img src="thumbs/t05.jpg" alt="Headcount on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t05-m.jpg" alt="Headcount on a phone" width="332" height="719" loading="lazy"></span><h2>5. Headcount</h2><p class="what">Change the number of guests and see which homestays fit.</p><p class="from">Mr and Mrs Smith: search that starts from the guest</p></a></li>
+<li><a href="t06-ikut-jalan.html"><span class="pair"><img src="thumbs/t06.jpg" alt="By Street on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t06-m.jpg" alt="By Street on a phone" width="332" height="719" loading="lazy"></span><h2>6. By Street</h2><p class="what">Road signs lead by distance, then by street name.</p><p class="from">Hoshinoya: choosing a stay by location</p></a></li>
+<li><a href="t07-tiga-petang.html"><span class="pair"><img src="thumbs/t07.jpg" alt="One Stay on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t07-m.jpg" alt="One Stay on a phone" width="332" height="719" loading="lazy"></span><h2>7. One Stay</h2><p class="what">The page runs from 3 p.m. check-in to noon check-out, and its colour changes with the hour.</p><p class="from">Hoshinoya: the stay told in scenes, then a reservation box</p></a></li>
+<li><a href="t08-satu-ayat.html"><span class="pair"><img src="thumbs/t08.jpg" alt="One Sentence on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t08-m.jpg" alt="One Sentence on a phone" width="332" height="719" loading="lazy"></span><h2>8. One Sentence</h2><p class="what">Fill the blanks in one sentence. That sentence becomes the WhatsApp message.</p><p class="from">Fogo Island Inn: choosing dates inside the hero</p></a></li>
+<li><a href="t09-hari-majlis.html"><span class="pair"><img src="thumbs/t09.jpg" alt="Event Day on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t09-m.jpg" alt="Event Day on a phone" width="332" height="719" loading="lazy"></span><h2>9. Event Day</h2><p class="what">The hall leads, with a weekday and weekend price switch.</p><p class="from">Nihi and Azulik: weddings as a destination of their own</p></a></li>
+<li><a href="t10-satu-rumah.html"><span class="pair"><img src="thumbs/t10.jpg" alt="One House on a computer" width="960" height="600" loading="lazy"><img src="thumbs/t10-m.jpg" alt="One House on a phone" width="332" height="719" loading="lazy"></span><h2>10. One House</h2><p class="what">The red living-room rug rolls out into the page, with whole houses on it.</p><p class="from">Airbnb Luxe: collections for large groups</p></a></li>
+</ol></div></section>
+</main>
+<footer class="end"><div class="container"><p class="lead">The hotels named here lent a pattern only. Their layouts, words and pictures were not copied. Photographs, prices and facts come from the existing Indah Morib site.</p></div></footer>
+<script>
+
+
+</script>
+</body>
+</html>

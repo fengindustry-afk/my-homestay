@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indah Morib Homestay | Satu rumah</title>
+<meta name="description" content="Sewa seluruh rumah untuk keluarga besar, berhampiran Pantai Morib.">
+<link rel="icon" href="../public/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@400;800&family=Commissioner:wght@400;600&display=swap">
+<style>
+/* Hallmark · shape: Rolled-out Rug · genre: editorial · theme: custom · job: book · idea: "the red rug on the living-room floor rolls out of the photograph and becomes the page everyone sits on" · vibe: "shoes off, whole family on the floor"
+ * paper: oklch(95% 0.014 15) · accent: oklch(41% 0.16 24) · display: Besley · body: Commissioner · hero: the living room above, its rug continuing as a red field with the head · nav: laid on the wall of the photo's top edge as a pale strip · footer: contact row · imagery: photographs · signature: the rug that leaves the photo and carries the houses sideways
+ * axes: light/slab/warm · posture: Committed, rug red is a surface · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the photo is busy; the head sits on the plain red field below it */
+/* Hallmark · waive 23 · accent: the red field is the declared Committed surface · it continues the rug in the living room photograph above it */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.375rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem); --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 4rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --tracking-display: -0.02em; --radius: 0px; --radius-btn: 0px;
+  --color-paper: oklch(95% 0.014 15); --color-paper-2: oklch(90% 0.025 15); --color-ink: oklch(25% 0.05 20); --color-ink-2: oklch(38% 0.06 20); --color-muted: oklch(45% 0.06 20); --color-rule: oklch(75% 0.05 18);
+  --color-rug: oklch(41% 0.16 24); --color-on-rug: oklch(96% 0.02 60); --color-accent: oklch(41% 0.16 24); --color-accent-2: oklch(34% 0.135 24); --color-accent-ink: oklch(96% 0.02 60); --color-focus: oklch(41% 0.16 24); --color-focus-rug: oklch(92% 0.06 70);
+  --font-display: "Besley", "Clarendon", serif; --font-body: "Commissioner", "Segoe UI", sans-serif; --weight-display: 800; --tracking-display: -0.035em; --radius-btn: 4px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.08; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, figure, ul, ol, dl, dd, fieldset { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+figcaption, small { font-size: var(--text-sm); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-sm) var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.lang { display: none; min-height: 44px; min-width: 44px; padding: var(--space-xs); border: 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.js .lang { display: inline-block; }
+.lang:hover { text-decoration-thickness: 2px; }
+.lang:active { transform: translateY(1px); }
+.bar .container { display: flex; align-items: center; gap: var(--space-lg); padding-block: var(--space-xs); }
+.bar a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+.bar a:hover { text-decoration: underline; }
+.wordmark { font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); letter-spacing: -0.03em; margin-right: auto; }
+.hero { min-height: calc(100svh - 60px); display: grid; grid-template-rows: minmax(260px, 1fr) auto; }
+.hero-pic { position: relative; }
+.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.rug { background: var(--color-rug); color: var(--color-on-rug); }
+.rug ::selection { background: var(--color-on-rug); color: var(--color-rug); }
+.rug :focus-visible { outline-color: var(--color-focus-rug); }
+.hero .container { padding-block: var(--space-xl) var(--space-xl); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; }
+.hero h1 { font-size: clamp(2.75rem, 5.8vw, 6rem); line-height: 1; }
+.hero .container > div { display: grid; gap: var(--space-lg); justify-items: start; }
+.rug .btn { background: var(--color-on-rug); color: var(--color-rug); }
+.rug .btn:hover { background: var(--color-paper-2); }
+.houses { padding-block: var(--section-gap-s) var(--section-gap); }
+.houses h2 { max-width: 18ch; }
+.rail { margin-top: var(--space-2xl); display: flex; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x proximity; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); padding-block: var(--space-xs) var(--space-lg); scroll-padding-inline: var(--gutter); scrollbar-color: var(--color-on-rug) var(--color-rug); }
+.rail li { flex: 0 0 min(400px, 78%); min-height: 420px; scroll-snap-align: start; background: var(--color-paper); color: var(--color-ink); padding: var(--space-xl) var(--space-lg) var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+.rail b { font-family: var(--font-display); font-weight: 800; font-size: 7.5rem; line-height: 0.85; letter-spacing: -0.06em; color: var(--color-rug); }
+.rail .cap { margin-bottom: auto; }
+.rail .price { font-weight: 600; font-size: var(--text-lead); }
+.packs { padding-block: var(--section-gap); }
+.packs h2 { max-width: 20ch; }
+.packs table { width: 100%; margin-top: var(--space-2xl); border-collapse: collapse; }
+.packs th, .packs td { text-align: left; vertical-align: baseline; padding: var(--space-md) var(--space-md) var(--space-md) 0; border-top: 1px solid var(--color-rule); font-weight: 400; }
+.packs thead th { border-top: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--text-title); line-height: 1.2; }
+.packs tfoot td, .packs tfoot th { border-top: 3px solid var(--color-rug); }
+.packs tfoot td { font-family: var(--font-display); font-weight: 800; font-size: var(--text-display-s); letter-spacing: -0.04em; line-height: 1.1; }
+.water { padding-bottom: var(--section-gap-l); }
+.water .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.water img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.water .lead { margin-top: var(--space-lg); }
+.come { padding-block: var(--section-gap-s); }
+.come .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; }
+.come h2 { font-size: var(--text-display); }
+.come .container > div { display: grid; gap: var(--space-lg); justify-items: start; overflow-wrap: anywhere; }
+.rail b, .packs tfoot td { font-variant-numeric: lining-nums; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 60rem) {
+  .hero .container, .water .container, .come .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .hero .container { padding-block: var(--space-lg) var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .bar a.opt { display: none; }
+  .rail li { min-height: 360px; }
+  .packs tfoot td { font-size: var(--text-title); }
+  .packs th, .packs td { padding-right: var(--space-xs); }
+}
+</style>
+</head>
+<body>
+<header class="bar"><nav class="container" aria-label="Navigasi utama"><a class="wordmark" href="#">Indah Morib</a><a class="opt" href="#rumah" data-en="Houses">Rumah</a><a class="opt" href="#pakej" data-en="Packages">Pakej</a><button class="lang" type="button">EN</button></nav></header>
+<main>
+<section class="hero"><div class="hero-pic"><img src="../public/images/content/h3.jpg" alt="Ruang tamu luas sebuah unit homestay dengan permaidani merah" width="2880" height="2085" fetchpriority="high"></div>
+  <div class="rug"><div class="container"><h1 data-en="One house, room for everyone">Satu rumah, muat sekeluarga</h1><div><p class="lead" data-en="Family homestays near Morib Beach, an hour from Kuala Lumpur.">Homestay keluarga berhampiran Pantai Morib, sejam dari Kuala Lumpur.</p><a class="btn" href="#tempah" data-en="Book Now">Tempah Sekarang</a></div></div></div></section>
+<section class="houses rug" id="rumah"><div class="container"><h2 data-en="Choose a house by headcount">Pilih rumah ikut bilangan kepala</h2></div>
+  <ul class="rail num" data-rail tabindex="0" role="list" aria-label="Senarai homestay">
+   <li><b>10</b><span class="cap" data-en="guests">orang</span><h3>Homestay 3</h3><p data-en="Five bedrooms, Muslimah-friendly pool, children's pool.">Lima bilik tidur, kolam mesra muslimah, kolam kanak-kanak.</p><p class="price" data-en="From RM1,500 a night">Dari RM1,500 semalam</p></li>
+   <li><b>10</b><span class="cap" data-en="guests">orang</span><h3>Homestay 5</h3><p data-en="Family rooms with four bathrooms.">Bilik keluarga dengan empat bilik air.</p><p class="price" data-en="From RM1,500 a night">Dari RM1,500 semalam</p></li>
+   <li><b>10</b><span class="cap" data-en="guests">orang</span><h3>Homestay 6</h3><p data-en="A tiny house with a garden.">Rumah mini dengan taman.</p><p class="price" data-en="Room RM150, main house RM270">Bilik RM150, rumah utama RM270</p></li>
+   <li><b>4</b><span class="cap" data-en="guests">orang</span><h3>Homestay 2</h3><p data-en="Per bungalow unit, with a pool at the house.">Setiap unit banglo, dengan kolam di rumah.</p><p class="price" data-en="From RM300 a night">Dari RM300 semalam</p></li>
+   <li><b>3</b><span class="cap" data-en="guests">orang</span><h3>Homestay 4</h3><p data-en="Per studio unit.">Setiap unit studio.</p><p class="price" data-en="RM160 a night">RM160 semalam</p></li></ul></section>
+<section class="packs" id="pakej"><div class="container"><h2 data-en="Homestay 3, basic or full">Homestay 3, asas atau penuh</h2>
+  <table class="num"><thead><tr><td></td><th scope="col" data-en="Basic package">Pakej asas</th><th scope="col" data-en="Full package">Pakej penuh</th></tr></thead><tbody>
+  <tr><th scope="row" data-en="Five bedrooms, four bathrooms">Lima bilik tidur, empat bilik air</th><td data-en="Included">Termasuk</td><td data-en="Included">Termasuk</td></tr><tr><th scope="row" data-en="Indoor and outdoor kitchen">Dapur dalam dan dapur luar</th><td data-en="Included">Termasuk</td><td data-en="Included">Termasuk</td></tr><tr><th scope="row" data-en="Karaoke">Karaoke</th><td data-en="Not included">Tidak termasuk</td><td data-en="Included">Termasuk</td></tr><tr><th scope="row" data-en="Football field">Padang bola</th><td data-en="Not included">Tidak termasuk</td><td data-en="Included">Termasuk</td></tr><tr><th scope="row" data-en="Snooker and pool table">Meja snuker dan pool</th><td data-en="Not included">Tidak termasuk</td><td data-en="Included">Termasuk</td></tr></tbody>
+  <tfoot><tr><th scope="row" data-en="Per night">Semalam</th><td>RM1,500</td><td>RM1,800</td></tr></tfoot></table></div></section>
+<section class="water"><div class="container"><img src="../public/images/content/pool3.jpg" alt="Kolam renang di kompleks dengan kerusi rehat" width="2880" height="2160" loading="lazy"><div><h2 data-en="After lunch, everyone to the pool">Lepas makan, semua ke kolam</h2><p class="lead" data-en="Some pools are covered for privacy. Children must be watched by an adult.">Sebahagian kolam berbumbung untuk privasi. Kanak-kanak mesti diawasi orang dewasa.</p></div></div></section>
+</main>
+<footer class="come rug" id="tempah"><div class="container"><div><h2 data-en="Bring everyone">Bawa semua orang</h2><a class="btn" href="#" data-en="WhatsApp Us">WhatsApp Kami</a></div><div><p class="num">+60 11-5757 2001<br>indahmoribhomestay@gmail.com</p><p>Pt 704, Jalan Perdana 2 Indah Perdana, Kampung Endah, 42700 Banting, Selangor</p></div></div></footer>
+<script>
+(() => {
+  const root = document.documentElement; root.classList.add('js');
+  const btn = document.querySelector('.lang'); const items = [...document.querySelectorAll('[data-en]')];
+  items.forEach((el) => { el.dataset.ms = el.textContent; });
+  const set = (l) => { root.lang = l; items.forEach((el) => { el.textContent = el.dataset[l]; }); btn.textContent = l === 'ms' ? 'EN' : 'BM'; btn.setAttribute('aria-label', l === 'ms' ? 'Switch to English' : 'Tukar ke Bahasa Melayu'); document.dispatchEvent(new CustomEvent('lang', { detail: l })); };
+  btn.addEventListener('click', () => set(root.lang === 'ms' ? 'en' : 'ms')); set('ms');
+})();
+
+</script>
+</body>
+</html>

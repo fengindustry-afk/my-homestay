@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indah Morib Homestay | Tempah dahulu</title>
+<meta name="description" content="Pilih tarikh dan bilangan tetamu, kemudian hantar terus melalui WhatsApp.">
+<link rel="icon" href="../public/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;800&display=swap">
+<style>
+/* Hallmark · shape: Travelling Counter · genre: editorial · theme: custom · job: book · idea: "the booking bar is the page's first sentence and never leaves the screen" · vibe: "bright pool morning, everything answered fast"
+ * paper: oklch(97% 0.012 205) · accent: oklch(52% 0.19 27) · display: Albert Sans · body: Albert Sans · hero: head, a full-width booking bar, then the pool edge to edge · nav: wordmark and three plain links · footer: address line · imagery: photographs · signature: the booking bar that stays at the top through the whole page
+ * axes: light/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a booking bar could belong to any hotel; kept the red from the poolside chairs and the owner's own 24-hour hold terms */
+/* Hallmark · waive 59 · head, booking bar and pool photo are one hero · the bar must be its own sticky element to travel down the page, so the hero reads as three neighbours */
+/* Hallmark · waive 77 · the booking bar spans the whole container · the bar is a control, not a section, and carries the page's one action */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.375rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem); --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 4rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --tracking-display: -0.02em; --radius: 0px; --radius-btn: 0px;
+  --color-paper: oklch(97% 0.012 205); --color-paper-2: oklch(91% 0.035 210); --color-ink: oklch(27% 0.055 225); --color-ink-2: oklch(40% 0.05 225); --color-muted: oklch(48% 0.04 225); --color-rule: oklch(82% 0.03 215);
+  --color-field: oklch(99% 0.004 205); --color-deep: oklch(33% 0.075 228); --color-on-deep: oklch(96% 0.015 205); --color-accent: oklch(52% 0.19 27); --color-accent-2: oklch(45% 0.17 27); --color-accent-ink: oklch(98% 0.008 60); --color-focus: oklch(45% 0.13 240);
+  --font-display: "Albert Sans", "Segoe UI", sans-serif; --font-body: "Albert Sans", "Segoe UI", sans-serif; --weight-display: 800; --tracking-display: -0.035em; --radius: 14px; --radius-btn: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.08; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, figure, ul, ol, dl, dd, fieldset { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+figcaption, small { font-size: var(--text-sm); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-sm) var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.lang { display: none; min-height: 44px; min-width: 44px; padding: var(--space-xs); border: 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.js .lang { display: inline-block; }
+.lang:hover { text-decoration-thickness: 2px; }
+.lang:active { transform: translateY(1px); }
+.bar { padding-block: var(--space-lg); }
+.bar .container { display: flex; align-items: center; gap: var(--space-xl); }
+.wordmark { font-weight: 800; font-size: var(--text-title); letter-spacing: -0.03em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.bar a:not(.wordmark) { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.bar a:hover { text-decoration: underline; }
+.open { padding-block: var(--space-xl) var(--space-xl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; }
+.open h1 { line-height: 0.98; }
+.dock { position: sticky; top: 0; z-index: var(--z-nav); }
+.booker { display: grid; grid-template-columns: 1.1fr 1.1fr 0.8fr 1.2fr auto; background: var(--color-field); border: 2px solid var(--color-ink); border-radius: var(--radius); padding: var(--space-xs); align-items: stretch; }
+.booker label { display: grid; gap: var(--space-3xs); padding: var(--space-xs) var(--space-md); border-right: 1px solid var(--color-rule); }
+.booker label:last-of-type { border-right: 0; }
+.booker label span { font-size: var(--text-sm); color: var(--color-ink-2); }
+.booker input, .booker select { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--color-muted); border-radius: 8px; padding-inline: var(--space-sm); background: var(--color-field); font-weight: 600; font-size: var(--text-md); }
+.booker input:disabled, .booker select:disabled { cursor: not-allowed; color: var(--color-muted); }
+.booker .btn { align-self: end; min-height: 44px; margin: var(--space-xs) var(--space-xs) var(--space-xs) 0; }
+.note { padding-top: var(--space-xs); min-height: 1lh; font-size: var(--text-sm); }
+.note:not(:empty) { background: var(--color-paper); }
+.wide img { width: 100%; height: clamp(300px, 46vh, 560px); object-fit: cover; object-position: 50% 58%; }
+.rates { padding-top: var(--section-gap); }
+.rates h2 { max-width: 16ch; }
+.rates table { width: 100%; border-collapse: collapse; margin-top: var(--space-2xl); }
+.rates th { text-align: left; font-size: var(--text-sm); font-weight: 400; color: var(--color-ink-2); padding: var(--space-sm) var(--space-md) var(--space-sm) 0; }
+.rates td, .rates tbody th { padding: var(--space-lg) var(--space-md) var(--space-lg) 0; border-top: 1px solid var(--color-rule); font-size: var(--text-md); color: var(--color-ink); vertical-align: baseline; }
+.rates tbody th { font-size: var(--text-title); font-weight: 800; letter-spacing: -0.02em; }
+.rates td:last-child, .rates th:last-child { text-align: right; padding-right: 0; white-space: nowrap; }
+.rates td:last-child { font-weight: 600; font-size: var(--text-lead); }
+.hold { margin-top: var(--section-gap-l); background: var(--color-deep); color: var(--color-on-deep); padding-block: var(--section-gap-s); }
+.hold h2 { max-width: 18ch; }
+.hold ol { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.hold li { display: grid; gap: var(--space-sm); align-content: start; min-height: 220px; padding: var(--space-lg); border-radius: var(--radius); border: 1px solid var(--color-on-deep); }
+.pools { padding-block: var(--section-gap-l) var(--section-gap); }
+.pools .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.pools img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 80%; border-radius: var(--radius); }
+.pools ul { margin-top: var(--space-xl); }
+.pools li { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-2xs); }
+.extras { padding-bottom: var(--section-gap); }
+.extras h2 { max-width: 20ch; }
+.extras dl { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.extras div > dt { font-size: var(--text-title); }
+.extras dd { font-size: var(--text-display-s); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.extras dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-xs); padding-top: var(--space-md); border-top: 2px solid var(--color-ink); }
+.site-foot { background: var(--color-paper-2); padding-block: var(--space-2xl); }
+.site-foot .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-lg) var(--space-2xl); }
+.site-foot p { max-width: 44ch; overflow-wrap: anywhere; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 60rem) {
+  .open, .pools .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .dock { position: static; }
+  .booker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booker label { border-right: 0; padding: var(--space-xs); }
+  .booker .btn { grid-column: 1 / -1; min-height: 48px; margin: var(--space-xs); }
+  .hold ol, .extras dl { grid-template-columns: minmax(0, 1fr); }
+  .hold li { min-height: 0; }
+}
+@media (max-width: 40rem) {
+  .bar .container { gap: var(--space-md); }
+  .bar a.opt.opt { display: none; }
+  .open { padding-block: var(--space-sm) var(--space-lg); }
+  .rates thead { display: none; }
+  .rates table, .rates tbody { display: block; }
+  .rates tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-md); border-top: 1px solid var(--color-rule); padding-block: var(--space-md); }
+  .rates td, .rates tbody th { border: 0; padding: 0; }
+  .rates td:last-child { grid-column: 2; grid-row: 1; }
+  .rates td:not(:last-child) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><nav class="container" aria-label="Navigasi utama"><a class="wordmark" href="#">Indah Morib</a><a class="opt" href="#kadar" data-en="Rates">Kadar</a><a class="opt" href="#kolam" data-en="Pools">Kolam</a><a href="#hubungi" data-en="Contact">Hubungi</a><button class="lang" type="button">EN</button></nav></header>
+<main>
+<div class="container open"><h1 data-en="When are you coming to Morib?">Bila anda mahu datang ke Morib?</h1>
+<p class="lead" data-en="Pick dates and a guest count, we answer on WhatsApp.">Pilih tarikh dan bilangan tetamu, kami jawab di WhatsApp.</p></div>
+<div class="dock"><div class="container"><form class="booker" data-endpoint="" novalidate>
+  <label><span data-en="Check-in">Daftar masuk</span><input type="date" name="in"></label>
+  <label><span data-en="Check-out">Daftar keluar</span><input type="date" name="out"></label>
+  <label><span data-en="Guests">Tetamu</span><input type="number" name="guests" min="1" max="100" value="4" inputmode="numeric"></label>
+  <label><span data-en="Homestay type">Jenis homestay</span><select name="type"><option data-en="All types">Semua jenis</option><option data-en="Bungalow unit">Unit banglo</option><option data-en="Studio unit">Unit studio</option><option data-en="Family room">Bilik keluarga</option><option data-en="Holiday home">Rumah percutian</option><option data-en="Tiny house">Rumah mini</option><option data-en="Event hall">Dewan majlis</option></select></label>
+  <button class="btn" type="submit" data-en="WhatsApp Us">WhatsApp Kami</button>
+</form><p class="note" role="status"></p></div></div>
+<div class="wide"><img src="../public/images/content/pool3.jpg" alt="Kolam renang di Indah Morib dengan kerusi rehat berbumbung" width="2880" height="2160" fetchpriority="high"></div>
+<section class="rates" id="kadar"><div class="container">
+  <h2 data-en="Nightly rates, unit by unit">Kadar semalam, setiap unit</h2>
+  <table><thead><tr><th scope="col" data-en="Homestay">Homestay</th><th scope="col" data-en="Type">Jenis</th><th scope="col" data-en="Sleeps">Muat</th><th scope="col" data-en="Pool">Kolam</th><th scope="col" data-en="From">Dari</th></tr></thead><tbody class="num">
+  <tr><th scope="row">Homestay 2</th><td data-en="Bungalow, four units">Unit banglo, empat unit</td><td data-en="4 per unit">4 orang seunit</td><td data-en="Own pool">Kolam sendiri</td><td>RM300</td></tr>
+  <tr><th scope="row">Homestay 3</th><td data-en="Holiday home">Rumah percutian</td><td data-en="10 guests">10 orang</td><td data-en="Muslimah-friendly, children's">Mesra muslimah, kanak-kanak</td><td>RM1,500</td></tr>
+  <tr><th scope="row">Homestay 4</th><td data-en="Studio, two units">Unit studio, dua unit</td><td data-en="3 per unit">3 orang seunit</td><td data-en="No pool">Tiada kolam</td><td>RM160</td></tr>
+  <tr><th scope="row">Homestay 5</th><td data-en="Family room">Bilik keluarga</td><td data-en="10 guests">10 orang</td><td data-en="Ask us">Tanya kami</td><td>RM1,500</td></tr>
+  <tr><th scope="row">Homestay 6</th><td data-en="Room in a tiny house. Main house RM270">Bilik di rumah mini. Rumah utama RM270</td><td data-en="10 guests">10 orang</td><td data-en="No pool">Tiada kolam</td><td>RM150</td></tr>
+  </tbody></table></div></section>
+<section class="hold"><div class="container">
+  <h2 data-en="Your dates are held for 24 hours">Tarikh anda dipegang 24 jam</h2>
+  <ol><li><h3 data-en="Send your dates">Hantar tarikh</h3><p data-en="Choose a homestay and send the details on WhatsApp.">Pilih homestay dan hantar butiran melalui WhatsApp.</p></li>
+  <li><h3 data-en="Pay the deposit">Bayar deposit</h3><p data-en="We tell you the deposit amount on WhatsApp. Cancelling before the deposit is free.">Jumlah deposit diberitahu melalui WhatsApp. Batal sebelum deposit adalah percuma.</p></li>
+  <li><h3 data-en="Check in">Daftar masuk</h3><p data-en="From 3 p.m. Check out before 12 noon.">Dari 3 petang. Daftar keluar sebelum 12 tengah hari.</p></li></ol></div></section>
+<section class="pools" id="kolam"><div class="container">
+  <figure><img src="../public/images/content/h5.jpg" alt="Dua kolam renang di sisi rumah dua tingkat" width="2160" height="2880" loading="lazy"><figcaption data-en="One of the pool areas on the compound.">Salah satu kawasan kolam di kompleks.</figcaption></figure>
+  <div><h2 data-en="Which house has a pool?">Rumah mana ada kolam?</h2><ul>
+    <li><h3>Homestay 3</h3><p data-en="A covered, Muslimah-friendly pool and a children's pool.">Kolam berbumbung mesra muslimah dan kolam kanak-kanak.</p></li>
+    <li><h3>Homestay 2</h3><p data-en="Its own swimming pool.">Kolam renang sendiri.</p></li>
+    <li><h3 data-en="Safety">Keselamatan</h3><p data-en="The pools have no lifeguard. Children must be with an adult.">Kolam tidak diawasi penjaga. Kanak-kanak mesti bersama orang dewasa.</p></li></ul></div>
+</div></section>
+<section class="extras"><div class="container"><h2 data-en="Extras for Homestay 2">Tambahan untuk Homestay 2</h2>
+  <dl class="num"><div><dt data-en="Barbecue pit">Tempat barbeku</dt><dd>RM30</dd></div><div><dt data-en="Karaoke set, per hour">Set karaoke, sejam</dt><dd>RM25</dd></div><div><dt data-en="Baby cradle">Buaian bayi</dt><dd>RM10</dd></div></dl></div></section>
+</main>
+<footer class="site-foot" id="hubungi"><div class="container"><p>Indah Morib Homestay, Pt 704, Jalan Perdana 2 Indah Perdana, Kampung Endah, 42700 Banting, Selangor</p><p class="num">+60 11-5757 2001<br>+60 11-5504 3280<br>indahmoribhomestay@gmail.com</p></div></footer>
+<script>
+(() => {
+  const root = document.documentElement; root.classList.add('js');
+  const btn = document.querySelector('.lang'); const items = [...document.querySelectorAll('[data-en]')];
+  items.forEach((el) => { el.dataset.ms = el.textContent; });
+  const set = (l) => { root.lang = l; items.forEach((el) => { el.textContent = el.dataset[l]; }); btn.textContent = l === 'ms' ? 'EN' : 'BM'; btn.setAttribute('aria-label', l === 'ms' ? 'Switch to English' : 'Tukar ke Bahasa Melayu'); document.dispatchEvent(new CustomEvent('lang', { detail: l })); };
+  btn.addEventListener('click', () => set(root.lang === 'ms' ? 'en' : 'ms')); set('ms');
+})();
+(() => {
+  const f = document.querySelector('.booker'), note = document.querySelector('.note');
+  f.addEventListener('submit', (ev) => { ev.preventDefault(); const en = document.documentElement.lang === 'en';
+    const bad = f.in.value && f.out.value && f.out.value <= f.in.value;
+    note.textContent = bad ? (en ? 'Check-out must be after check-in.' : 'Tarikh daftar keluar mesti selepas tarikh daftar masuk.') : (en ? 'Template only: nothing was sent. The live site opens WhatsApp here.' : 'Templat sahaja: tiada apa dihantar. Laman sebenar akan membuka WhatsApp di sini.'); });
+})();
+</script>
+</body>
+</html>

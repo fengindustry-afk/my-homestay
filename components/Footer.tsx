@@ -29,6 +29,7 @@ export default function Footer() {
                         ))}
                         <Link href="/family-day" className="footer-link">{tLanding("familyDay.nav")}</Link>
                         <Link href="/dewan-majlis-banting" className="footer-link">{tLanding("hall.nav")}</Link>
+                        <Link href="/sitemap" className="footer-link">{t("sitemap")}</Link>
                     </div>
 
                     {/* Brand, centred */}
@@ -73,8 +74,9 @@ export default function Footer() {
                     <LocaleSwitch className="footer-locale" />
                     <div className="footer-social">
                         <a href="https://facebook.com/indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-                        {/*<a href="https://instagram.com/indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Ig</a>
-                        //<a href="https://x.com/indahmorib" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+                        <a href="https://www.instagram.com/homestaymorib" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+                        <a href="https://www.tiktok.com/@indahmorib_" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+                        {/*<a href="https://x.com/indahmorib" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
                         //<a href="https://youtube.com/@indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="YouTube">Yt</a>
                         */}
                     </div>

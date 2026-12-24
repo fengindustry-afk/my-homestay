@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indah Morib Homestay | Berapa orang?</title>
+<meta name="description" content="Pilih bilangan tetamu dan lihat homestay yang muat.">
+<link rel="icon" href="../public/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap">
+<style>
+/* Hallmark · shape: Headcount · genre: playful · theme: custom · job: book · idea: "a family trip starts with a headcount, so the first thing on the page is the number and everything answers to it" · vibe: "sunny, loud, aunties counting heads"
+ * paper: oklch(87% 0.165 92) · accent: oklch(43% 0.17 262) · display: Lexend · body: Lexend · hero: a giant number you change, with the homestays that fit beside it · nav: name and language only · footer: contact block · imagery: photographs · signature: the guest number that sorts the homestays as it moves
+ * axes: mid/geometric-sans/chromatic-blue · posture: Full-palette, yellow ground with blue controls · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: E, above ten guests no single unit fits; the page then says to book several units, as the owner does */
+/* Hallmark · waive 23 · accent: the blue number and buttons under a Full-palette posture · the headcount is the hero control and has to be the loudest thing on the yellow */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.375rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem); --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 4rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --tracking-display: -0.02em; --radius: 0px; --radius-btn: 0px;
+  --color-paper: oklch(87% 0.165 92); --color-paper-2: oklch(94% 0.08 95); --color-ink: oklch(27% 0.07 262); --color-ink-2: oklch(34% 0.08 262); --color-muted: oklch(41% 0.07 262); --color-rule: oklch(27% 0.07 262);
+  --color-accent: oklch(43% 0.17 262); --color-accent-2: oklch(35% 0.15 262); --color-accent-ink: oklch(97% 0.02 95); --color-focus: oklch(27% 0.07 262); --color-focus-dark: oklch(87% 0.165 92);
+  --font-display: "Lexend", "Trebuchet MS", sans-serif; --font-body: "Lexend", "Trebuchet MS", sans-serif; --weight-display: 700; --tracking-display: -0.04em; --radius: 28px; --radius-btn: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.08; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, figure, ul, ol, dl, dd, fieldset { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+figcaption, small { font-size: var(--text-sm); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-sm) var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.lang { display: none; min-height: 44px; min-width: 44px; padding: var(--space-xs); border: 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.js .lang { display: inline-block; }
+.lang:hover { text-decoration-thickness: 2px; }
+.lang:active { transform: translateY(1px); }
+.bar .container { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-sm); }
+.wordmark { font-weight: 700; font-size: var(--text-lead); letter-spacing: -0.02em; text-decoration: none; }
+.count { padding-block: var(--space-md) var(--space-xl); }
+.count .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; }
+.count h1 { font-size: var(--text-section); font-variant-numeric: tabular-nums; }
+.count .lead { margin-top: var(--space-sm); max-width: 36ch; }
+.dial { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: var(--space-md); margin-block: var(--space-xs) var(--space-sm); }
+.dial button { width: 52px; height: 52px; border-radius: var(--radius-btn); border: 0; background: transparent; color: var(--color-accent); box-shadow: inset 0 0 0 3px var(--color-accent); font-size: var(--text-title); font-weight: 700; line-height: 1; }
+.dial button:hover { background: var(--color-paper-2); }
+.dial button:active { transform: translateY(1px); }
+.dial button:disabled { background: var(--color-paper-2); color: var(--color-muted); cursor: not-allowed; }
+.dial output { text-align: center; font-weight: 700; font-size: clamp(8rem, 22vw, 19rem); line-height: 0.9; letter-spacing: -0.07em; color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.range { display: block; width: 100%; height: 44px; accent-color: var(--color-accent); }
+.fits { display: grid; gap: var(--space-sm); }
+.fits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-md); align-items: baseline; padding: var(--space-md) var(--space-lg); border-radius: var(--radius); background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.fits li[data-off] { background: transparent; color: var(--color-ink-2); box-shadow: inset 0 0 0 2px var(--color-ink-2); }
+.fits h2 { font-size: var(--text-title); letter-spacing: -0.02em; }
+.fits b { font-weight: 700; font-size: var(--text-title); }
+.after { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); }
+.says { min-height: 1lh; font-weight: 700; }
+.pool { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--section-gap-s); }
+.pool ::selection, .talk ::selection { background: var(--color-paper); color: var(--color-ink); }
+.pool :focus-visible, .talk :focus-visible { outline-color: var(--color-focus-dark); }
+.pool .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.pool img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.pool p { margin-top: var(--space-lg); max-width: 40ch; }
+.sizes { padding-block: var(--section-gap); }
+.sizes h2 { max-width: 16ch; }
+.sizes ul { margin-top: var(--space-2xl); display: grid; grid-template-columns: 3fr 4fr 5fr; gap: var(--gap-columns); align-items: end; }
+.sizes li { background: var(--color-paper-2); border-radius: var(--radius); padding: var(--space-lg); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); min-height: 240px; min-width: 0; }
+.sizes li:nth-child(2) { min-height: 330px; }
+.sizes li:nth-child(3) { min-height: 430px; }
+.sizes b { font-weight: 700; font-size: clamp(4rem, 9vw, 8.5rem); line-height: 0.85; letter-spacing: -0.06em; }
+.play { padding-bottom: var(--section-gap-l); }
+.play h2 { font-size: var(--text-display); }
+.play ul { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.play li { border-radius: var(--radius-btn); box-shadow: inset 0 0 0 2px var(--color-ink); padding: var(--space-sm) var(--space-lg); font-size: var(--text-title); }
+.talk { background: var(--color-ink); color: var(--color-accent-ink); padding-block: var(--section-gap-s); }
+.talk .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
+.talk h2 { font-size: var(--text-display-s); margin-bottom: var(--space-xl); }
+.talk .btn { background: var(--color-paper); color: var(--color-ink); }
+.talk .btn:hover { background: var(--color-paper-2); }
+.talk p { overflow-wrap: anywhere; }
+.talk p + p { margin-top: var(--space-md); }
+.play .note { margin-top: var(--space-lg); max-width: 48ch; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 60rem) {
+  .after { flex-direction: column; align-items: flex-start; }
+  .count .container, .pool .container, .talk .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .sizes ul { grid-template-columns: minmax(0, 1fr); }
+  .sizes li, .sizes li:nth-child(2), .sizes li:nth-child(3) { min-height: 0; flex-direction: row; align-items: center; }
+  .dial output { font-size: clamp(7rem, 38vw, 14rem); }
+}
+</style>
+</head>
+<body>
+<header class="bar"><nav class="container" aria-label="Navigasi utama"><a class="wordmark" href="#">Indah Morib</a><button class="lang" type="button">EN</button></nav></header>
+<main>
+<section class="count"><div class="container"><div>
+  <h1 data-en="How many of you are there?">Berapa orang semuanya?</h1><p class="lead" data-en="We show you the homestays that fit.">Kami tunjukkan homestay yang muat.</p>
+  <div class="dial"><button type="button" aria-label="Kurang seorang">&minus;</button><output for="tetamu">8</output><button type="button" aria-label="Tambah seorang">+</button></div>
+  <label><span class="vh" data-en="Number of guests">Bilangan tetamu</span><input class="range" id="tetamu" type="range" min="1" max="100" value="8"></label>
+  </div><div role="group" aria-label="Homestay yang muat">
+  <ul class="fits num">
+    <li data-max="3"><h2>Homestay 4</h2><b>RM160</b><span data-en="Studio unit, sleeps 3">Unit studio, muat 3</span><span data-en="a night">semalam</span></li>
+    <li data-max="10"><h2>Homestay 6</h2><b>RM270</b><span data-en="Tiny house, sleeps 10">Rumah mini, muat 10</span><span data-en="main, room RM150">utama, bilik RM150</span></li>
+    <li data-max="4"><h2>Homestay 2</h2><b>RM300</b><span data-en="Bungalow unit, sleeps 4">Unit banglo, muat 4</span><span data-en="from, a night">dari, semalam</span></li>
+    <li data-max="10"><h2>Homestay 3</h2><b>RM1,500</b><span data-en="Holiday home, sleeps 10">Rumah percutian, muat 10</span><span data-en="from, a night">dari, semalam</span></li>
+    <li data-max="10"><h2>Homestay 5</h2><b>RM1,500</b><span data-en="Family room, sleeps 10">Bilik keluarga, muat 10</span><span data-en="from, a night">dari, semalam</span></li>
+  </ul><div class="after"><p class="says" role="status"></p><a class="btn" href="#tempah" data-en="Book Now">Tempah Sekarang</a></div></div></div></section>
+<section class="pool"><div class="container"><img src="../public/images/hero-pool.jpg" alt="Kerusi rehat berwarna di tepi kolam" width="4488" height="3072" loading="lazy"><div><h2 data-en="A Muslimah-friendly pool">Ada kolam mesra muslimah</h2><p class="lead" data-en="Homestay 3 has a covered, Muslimah-friendly pool, and a second pool for the children.">Homestay 3 ada kolam berbumbung yang mesra muslimah, dan satu lagi kolam untuk kanak-kanak.</p><p data-en="Pictured: one of the pools on the compound.">Gambar: salah satu kolam di kompleks.</p></div></div></section>
+<section class="sizes"><div class="container"><h2 data-en="Three is fine, so is a hundred">Tiga orang pun boleh, seratus pun boleh</h2>
+  <ul class="num"><li><b>3</b><p data-en="guests in one studio at Homestay 4.">orang dalam satu unit studio di Homestay 4.</p></li><li><b>10</b><p data-en="guests in one house at Homestay 3, 5 or 6.">orang serumah di Homestay 3, 5 atau 6.</p></li><li><b>100</b><p data-en="guests in the hall for a wedding, meeting or family day. From RM800 a day.">orang di dewan untuk majlis kahwin, mesyuarat atau family day. Dari RM800 sehari.</p></li></ul></div></section>
+<section class="play"><div class="container"><h2 data-en="After the pool, what next?">Lepas mandi kolam, main apa?</h2>
+  <ul><li data-en="Football field">Padang bola</li><li data-en="Snooker table">Meja snuker</li><li data-en="Karaoke set">Set karaoke</li><li data-en="Barbecue pit">Tempat BBQ</li><li data-en="Smart TV">Smart TV</li><li data-en="Morib Beach, 5 minutes">Pantai Morib, 5 minit</li><li data-en="Prayer room">Surau</li></ul><p class="lead note" data-en="Football, snooker and karaoke come with the full package at Homestay 3, RM1,800.">Padang bola, snuker dan karaoke datang dengan pakej penuh Homestay 3, RM1,800.</p></div></section>
+<section class="talk" id="tempah"><div class="container"><div><h2 data-en="Finished counting? Tell us.">Dah cukup kira? Beritahu kami.</h2><a class="btn" href="#" data-en="WhatsApp Us">WhatsApp Kami</a></div><div><p class="num">+60 11-5757 2001<br>indahmoribhomestay@gmail.com</p><p>Pt 704, Jalan Perdana 2 Indah Perdana, Kampung Endah, 42700 Banting, Selangor</p></div></div></section>
+</main>
+<script>
+(() => {
+  const root = document.documentElement; root.classList.add('js');
+  const btn = document.querySelector('.lang'); const items = [...document.querySelectorAll('[data-en]')];
+  items.forEach((el) => { el.dataset.ms = el.textContent; });
+  const set = (l) => { root.lang = l; items.forEach((el) => { el.textContent = el.dataset[l]; }); btn.textContent = l === 'ms' ? 'EN' : 'BM'; btn.setAttribute('aria-label', l === 'ms' ? 'Switch to English' : 'Tukar ke Bahasa Melayu'); document.dispatchEvent(new CustomEvent('lang', { detail: l })); };
+  btn.addEventListener('click', () => set(root.lang === 'ms' ? 'en' : 'ms')); set('ms');
+})();
+(() => {
+  const out = document.querySelector('.dial output'), r = document.querySelector('.range'), says = document.querySelector('.says');
+  const [minus, plus] = document.querySelectorAll('.dial button'); const units = [...document.querySelectorAll('.fits li')];
+  // 52 = every unit full: 4x4 + 10 + 2x3 + 10 + 10
+  const draw = () => { const n = +r.value, en = document.documentElement.lang === 'en'; out.textContent = n; minus.disabled = n <= 1; plus.disabled = n >= 100;
+    let fit = 0; units.forEach((u) => { const ok = +u.dataset.max >= n; if (ok) fit += 1; const on = ok || (n > 10 && n <= 52); u.toggleAttribute('data-off', !on); });
+    says.textContent = n > 52 ? (en ? 'Too many for the homestays alone. The hall holds 100 for events.' : 'Melebihi muatan semua homestay. Dewan memuatkan 100 orang untuk majlis.') : n > 10 ? (en ? 'More than 10: book several units together.' : 'Lebih 10 orang: tempah beberapa unit sekali.') : (en ? fit + ' of 5 homestays fit ' + n + '.' : fit + ' daripada 5 homestay muat ' + n + ' orang.'); };
+  r.addEventListener('input', draw); minus.addEventListener('click', () => { r.stepDown(); draw(); }); plus.addEventListener('click', () => { r.stepUp(); draw(); });
+  document.addEventListener('lang', draw); draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indah Morib Homestay | Ikut jalan</title>
+<meta name="description" content="Cari homestay ikut nama jalan, dan tahu ke mana hendak memandu.">
+<link rel="icon" href="../public/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&display=swap">
+<style>
+/* Hallmark · shape: Street by Street · genre: editorial · theme: custom · job: visit · idea: "guests arrive by car, so the page is signed the way the drive is: by distance, then by street" · vibe: "road-sign plain, last turn before the sea"
+ * paper: oklch(93% 0.008 160) · accent: oklch(40% 0.095 158) · display: Overpass · body: Overpass · hero: one full-width direction board with distances · nav: the board carries it · footer: address set as the last sign · imagery: photographs · signature: direction boards that name each street and what stands on it
+ * axes: light/grotesk-heavy/chromatic-green · posture: Committed, sign green is the surface of every board · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, no survey of the compound exists; the page groups by street name and draws no map */
+/* Hallmark · waive 23 · accent: the green boards are the declared Committed surface · each board names a street, which is how a driver finds the house */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem); --text-title: clamp(1.375rem, 0.75vw + 0.95rem, 1.75rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1.1rem, 3.5rem); --text-display-s: clamp(2.375rem, 4vw + 0.6rem, 4rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-nav: 300; --tracking-display: -0.02em; --radius: 0px; --radius-btn: 0px;
+  --color-paper: oklch(93% 0.008 160); --color-paper-2: oklch(87% 0.015 160); --color-ink: oklch(24% 0.02 165); --color-ink-2: oklch(38% 0.025 165); --color-muted: oklch(45% 0.025 165); --color-rule: oklch(70% 0.02 160);
+  --color-sign: oklch(40% 0.095 158); --color-on-sign: oklch(98% 0.01 150); --color-accent: oklch(40% 0.095 158); --color-accent-2: oklch(32% 0.08 158); --color-accent-ink: oklch(98% 0.01 150); --color-focus: oklch(35% 0.09 158); --color-focus-sign: oklch(90% 0.15 95);
+  --font-display: "Overpass", "Highway Gothic", "Segoe UI", sans-serif; --font-body: "Overpass", "Segoe UI", sans-serif; --weight-display: 900; --tracking-display: -0.025em; --radius: 18px; --radius-btn: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.08; font-synthesis: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, figure, ul, ol, dl, dd, fieldset { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+figcaption, small { font-size: var(--text-sm); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-sm) var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; background: var(--color-paper-2); color: var(--color-muted); }
+.lang { display: none; min-height: 44px; min-width: 44px; padding: var(--space-xs); border: 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.js .lang { display: inline-block; }
+.lang:hover { text-decoration-thickness: 2px; }
+.lang:active { transform: translateY(1px); }
+.board { background: var(--color-sign); color: var(--color-on-sign); border-radius: var(--radius); outline: 3px solid var(--color-on-sign); outline-offset: -12px; }
+.board :focus-visible { outline-color: var(--color-focus-sign); }
+.arrive { padding-block: var(--space-lg); }
+.arrive .board { min-height: calc(100svh - 48px); padding: var(--space-xl) var(--space-2xl) var(--space-2xl); display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-lg); }
+.top { display: flex; align-items: center; gap: var(--space-xl); }
+.wordmark { font-weight: 900; font-size: var(--text-lead); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.top a:not(.wordmark) { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+.top a:hover { text-decoration: underline; }
+.say { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: var(--space-2xl); align-items: end; }
+.say h1 { font-size: clamp(2.75rem, 6vw, 6.25rem); line-height: 0.98; }
+.say div { display: grid; gap: var(--space-lg); justify-items: start; }
+.btn-sign { background: var(--color-on-sign); color: var(--color-sign); }
+.btn-sign:hover { background: var(--color-paper-2); }
+.dist { align-self: end; }
+.dist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); align-items: baseline; border-top: 3px solid var(--color-on-sign); padding-block: var(--space-md) var(--space-sm); font-weight: 900; font-size: clamp(1.5rem, 3.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+.streets { padding-top: var(--section-gap-s); }
+.streets > .container > h2 { max-width: 18ch; }
+.street { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); padding-top: var(--space-2xl); align-items: start; }
+.street .board { padding: var(--space-xl); min-height: 190px; display: flex; align-items: center; position: sticky; top: var(--space-lg); }
+.street h3 { font-size: clamp(1.75rem, 2.7vw, 2.625rem); line-height: 1.02; }
+.street ul { border-top: 3px solid var(--color-ink); }
+.street li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.street b { font-size: var(--text-title); font-weight: 900; }
+.street li span { color: var(--color-ink-2); grid-column: 1 / -1; }
+.here { padding-top: var(--section-gap-l); }
+.here figure { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: stretch; }
+.here img { width: 100%; height: 100%; min-height: 460px; max-height: 640px; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
+.here figcaption { display: grid; align-content: end; gap: var(--space-md); font-size: var(--text-md); }
+.here h2 { font-size: var(--text-display-s); }
+.park { padding-top: var(--section-gap); }
+.park dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.park dl > div { border-top: 3px solid var(--color-ink); padding-top: var(--space-md); min-height: 150px; }
+.park dt { font-weight: 900; font-size: var(--text-title); line-height: 1.15; }
+.park dd { margin-top: var(--space-xs); }
+.last { padding-block: var(--section-gap); }
+.last .board { padding: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; }
+.last h2 { font-size: var(--text-section); }
+.last .side { display: grid; gap: var(--space-md); justify-items: start; overflow-wrap: anywhere; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 64px; --section-gap: 80px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+@media (max-width: 60rem) {
+  .say, .street, .here figure, .last .board { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .street .board { position: static; min-height: 0; padding: var(--space-lg) var(--space-xl); }
+  .park dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arrive .board, .last .board { padding: var(--space-xl) var(--space-lg); }
+  .here img { min-height: 320px; max-height: 420px; }
+}
+@media (max-width: 40rem) {
+  .top { gap: var(--space-sm); }
+  .top a.opt.opt { display: none; }
+  .arrive .container { padding-inline: var(--space-xs); }
+  .arrive .board { min-height: calc(100svh - 48px); padding-inline: var(--space-lg); }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="arrive"><div class="container"><div class="board">
+  <nav class="top" aria-label="Navigasi utama"><a class="wordmark" href="#">Indah Morib</a><a class="opt" href="#jalan" data-en="By street">Ikut jalan</a><a class="opt" href="#tempah" data-en="Book">Tempah</a><button class="lang" type="button">EN</button></nav>
+  <div class="say"><h1 data-en="The last turn before the sea">Belok terakhir sebelum laut</h1><div><p class="lead" data-en="Five homestays and a hall in Kampung Endah, Banting.">Lima homestay dan sebuah dewan di Kampung Endah, Banting.</p><a class="btn btn-sign" href="#tempah" data-en="Book Now">Tempah Sekarang</a></div></div>
+  <ul class="dist num"><li><span data-en="Morib Beach">Pantai Morib</span><span>4 km</span></li><li><span>Kuala Lumpur</span><span data-en="1 hour">1 jam</span></li></ul>
+</div></div></header>
+<section class="streets" id="jalan"><div class="container">
+  <h2 data-en="Find your homestay by street">Cari homestay ikut nama jalan</h2>
+  <div class="street"><div class="board"><h3>Jalan Perdana 2</h3></div><ul class="num">
+    <li><b>Homestay 2</b><b data-en="From RM300">Dari RM300</b><span data-en="Four bungalow units, own pool, 4 per unit">Empat unit banglo, kolam sendiri, muat 4 seunit</span></li>
+    <li><b>Homestay 4</b><b>RM160</b><span data-en="Two studio units, 3 per unit">Dua unit studio, muat 3 seunit</span></li>
+    <li><b data-en="Multipurpose hall">Dewan serbaguna</b><b data-en="From RM800">Dari RM800</b><span data-en="Holds 100 guests, price per day">Muat 100 orang, harga sehari</span></li></ul></div>
+  <div class="street"><div class="board"><h3>Jalan Perdana 1/4A</h3></div><ul class="num">
+    <li><b>Homestay 3</b><b data-en="From RM1,500">Dari RM1,500</b><span data-en="Five bedrooms, Muslimah-friendly pool, sleeps 10">Lima bilik tidur, kolam mesra muslimah, muat 10</span></li></ul></div>
+  <div class="street"><div class="board"><h3>Jalan Perdana 1/4B</h3></div><ul class="num">
+    <li><b>Homestay 6</b><b data-en="Room RM150">Bilik RM150</b><span data-en="Tiny house with a garden, sleeps 10. Main house RM270">Rumah mini dengan taman, muat 10. Rumah utama RM270</span></li></ul></div>
+  <div class="street"><div class="board"><h3>Jalan Perdana 1</h3></div><ul class="num">
+    <li><b>Homestay 5</b><b data-en="From RM1,500">Dari RM1,500</b><span data-en="Family rooms, four bathrooms, sleeps 10">Bilik keluarga, empat bilik air, muat 10</span></li></ul></div>
+</div></section>
+<section class="here"><div class="container"><figure><img src="../public/images/content/h5.jpg" alt="Rumah dua tingkat dengan dua kolam di sisi" width="2160" height="2880" loading="lazy"><figcaption><h2 data-en="See the pool, you have arrived">Nampak kolam, dah sampai</h2><p class="lead" data-en="Check in from 3 p.m. with a digital lock.">Daftar masuk dari 3 petang dengan kunci digital.</p></figcaption></figure></div></section>
+<section class="park"><div class="container"><h2 data-en="Park once, everything is close">Letak kereta, semuanya dekat</h2>
+  <dl><div><dt data-en="Free parking">Parkir percuma</dt><dd data-en="for every guest">untuk setiap tetamu</dd></div><div><dt data-en="Prayer room">Surau</dt><dd data-en="inside the compound">di dalam kompleks</dd></div><div><dt data-en="Barbecue pit">Tempat BBQ</dt><dd data-en="for dinner outdoors">untuk makan malam di luar</dd></div><div><dt data-en="CCTV 24/7">CCTV 24/7</dt><dd data-en="with security on watch">dengan kawalan keselamatan</dd></div></dl></div></section>
+<footer class="last" id="tempah"><div class="container"><div class="board"><h2 data-en="Pt 704, Jalan Perdana 2 Indah Perdana, Kampung Endah, 42700 Banting, Selangor">Pt 704, Jalan Perdana 2 Indah Perdana, Kampung Endah, 42700 Banting, Selangor</h2><div class="side"><p class="num">+60 11-5757 2001<br>indahmoribhomestay@gmail.com</p><a class="btn btn-sign" href="#" data-en="WhatsApp Us">WhatsApp Kami</a></div></div></div></footer>
+</main>
+<script>
+(() => {
+  const root = document.documentElement; root.classList.add('js');
+  const btn = document.querySelector('.lang'); const items = [...document.querySelectorAll('[data-en]')];
+  items.forEach((el) => { el.dataset.ms = el.textContent; });
+  const set = (l) => { root.lang = l; items.forEach((el) => { el.textContent = el.dataset[l]; }); btn.textContent = l === 'ms' ? 'EN' : 'BM'; btn.setAttribute('aria-label', l === 'ms' ? 'Switch to English' : 'Tukar ke Bahasa Melayu'); document.dispatchEvent(new CustomEvent('lang', { detail: l })); };
+  btn.addEventListener('click', () => set(root.lang === 'ms' ? 'en' : 'ms')); set('ms');
+})();
+
+</script>
+</body>
+</html>

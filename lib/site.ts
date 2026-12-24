@@ -36,7 +36,12 @@ export const BUSINESS = {
         "Prayer room",
         "Event hall",
     ],
-    sameAs: ["https://facebook.com/indahmoribhomestay", "https://indahmorib.orderla.my"],
+    sameAs: [
+        "https://facebook.com/indahmoribhomestay",
+        "https://www.instagram.com/homestaymorib",
+        "https://www.tiktok.com/@indahmorib_",
+        "https://indahmorib.orderla.my",
+    ],
 };
 
 // Google Search Console HTML-tag token. Empty renders no tag.
