@@ -29,6 +29,8 @@ export default function Footer() {
                         ))}
                         <Link href="/family-day" className="footer-link">{tLanding("familyDay.nav")}</Link>
                         <Link href="/dewan-majlis-banting" className="footer-link">{tLanding("hall.nav")}</Link>
+                        <Link href="/nearby" className="footer-link">{t("nearby")}</Link>
+                        <Link href="/sitemap" className="footer-link">{t("sitemap")}</Link>
                     </div>
 
                     {/* Brand, centred */}

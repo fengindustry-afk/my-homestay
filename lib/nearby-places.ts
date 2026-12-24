@@ -11,15 +11,6 @@ export type NearbyPlace = {
 // Sources: visitselangor.com, thestar.com.my, en.wikipedia.org, lonelyplanet.com, uk.trip.com (see the research notes).
 export const NEARBY_PLACES: NearbyPlace[] = [
   {
-    name: "Tanjung Sepat seafood, Lover's Bridge",
-    kind: "eat",
-    summary: "Stilt seafood restaurants beside the bridge. Ocen Seafood is the main one. Seafood steamboat and seafood bak kut teh.",
-    location: "Tanjung Sepat, Selangor",
-    distance: "about 20 min drive",
-    image: "https://www.visitselangor.com/wp-content/uploads/tanjung-sepat.jpg",
-    verified: false,
-  },
-  {
     name: "Pantai Morib",
     kind: "fun",
     summary: "3 km beach under casuarina and palm trees, golden sand. 1945 WWII memorial. Busy on weekends.",
