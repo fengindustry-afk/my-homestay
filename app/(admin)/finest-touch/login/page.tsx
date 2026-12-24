@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from "next/link";
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 
@@ -28,9 +29,9 @@ export default function LoginPage() {
 
       // Use window.location.href for navigation to ensure cookies are sent
       window.location.href = '/finest-touch';
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Login error:', err);
-      setError(err.message || 'An error occurred during login');
+      setError((err instanceof Error && err.message) || 'An error occurred during login');
     } finally {
       setLoading(false);
     }
@@ -106,12 +107,12 @@ export default function LoginPage() {
           >
             ← Back to Site
           </button>
-          <a
+          <Link
   href="/finest-touch/forgot"
   className="text-sm text-gray-500 hover:text-gray-700 underline ml-4"
 >
   Forgot password?
-</a>
+</Link>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from "next/link";
 import { supabase } from '@/lib/supabaseClient';
 
 export default function ForgotPasswordPage() {
@@ -20,7 +21,7 @@ export default function ForgotPasswordPage() {
       } else {
         setMessage('Password reset link sent! Check your email.');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMessage('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
@@ -35,7 +36,7 @@ export default function ForgotPasswordPage() {
             Forgot your password?
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Enter your email and we'll send you a reset link.
+            Enter your email and we&apos;ll send you a reset link.
           </p>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
@@ -77,12 +78,12 @@ export default function ForgotPasswordPage() {
         </form>
 
         <div className="text-center mt-6">
-          <a
+          <Link
             href="/finest-touch/login"
             className="text-sm text-gray-500 hover:text-gray-700 underline"
           >
             ← Back to sign in
-          </a>
+          </Link>
         </div>
       </div>
     </div>

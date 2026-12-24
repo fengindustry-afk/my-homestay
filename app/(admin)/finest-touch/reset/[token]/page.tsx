@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from "next/link";
 import { useRouter, useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabaseClient';
 
@@ -33,7 +34,7 @@ export default function ResetPasswordPage() {
         setMessage('Password reset successfully! You can now sign in.');
         setTimeout(() => router.push('/finest-touch/login'), 2000);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setMessage('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
@@ -103,12 +104,12 @@ export default function ResetPasswordPage() {
         </form>
 
         <div className="text-center mt-6">
-          <a
+          <Link
             href="/finest-touch/login"
             className="text-sm text-gray-500 hover:text-gray-700 underline"
           >
             ← Back to sign in
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import type { RoomSummary, BookingRow } from "./types";
 import { eachDayOfInterval, format } from "date-fns";
 
@@ -135,68 +134,6 @@ export function BookingsPanel() {
   const [selectedRoomId, setSelectedRoomId] = useState<number | null>(null);
   const [txMonth, setTxMonth] = useState(new Date().getMonth());
   const [txYear, setTxYear] = useState(new Date().getFullYear());
-  type SyncResult = {
-    pushed?: number;
-    pulled?: number;
-    conflicts?: number;
-    warnings?: Array<{ row?: number; reason?: string; id?: unknown } | string>;
-    errors?: Array<{ bookingId?: number; step?: string; reason?: string } | string>;
-    error?: string;
-  };
-  const [syncing, setSyncing] = useState(false);
-  const [syncResult, setSyncResult] = useState<SyncResult | null>(null);
-  const [msStatus, setMsStatus] = useState<{ connected: boolean; account_upn?: string } | null>(null);
-  const [msLoading, setMsLoading] = useState(false);
-
-  const refreshMicrosoftStatus = async () => {
-    try {
-      const res = await fetch('/api/admin/microsoft/status', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      setMsStatus(data);
-    } catch {
-      // ignore
-    }
-  };
-
-  useEffect(() => {
-    void refreshMicrosoftStatus();
-  }, []);
-
-  const handleSyncExcel = async () => {
-    setSyncing(true);
-    setSyncResult(null);
-    try {
-      const res = await fetch('/api/admin/sync-excel', { method: 'POST' });
-      const data = await res.json().catch(() => ({ error: 'invalid_response' }));
-      setSyncResult(data);
-      if (res.ok) {
-        try {
-          const refresh = await fetch('/api/bookings');
-          const rd = await refresh.json();
-          if (refresh.ok) setBookings(rd.bookings || []);
-        } catch {
-          // ignore
-        }
-      }
-    } catch (e: any) {
-      setSyncResult({ error: e?.message || 'sync_failed' });
-    } finally {
-      setSyncing(false);
-      void refreshMicrosoftStatus();
-    }
-  };
-
-  const handleDisconnectMicrosoft = async () => {
-    setMsLoading(true);
-    try {
-      await fetch('/api/admin/microsoft/disconnect', { method: 'POST' });
-      await refreshMicrosoftStatus();
-    } finally {
-      setMsLoading(false);
-    }
-  };
-
   // Load discounts from database on mount
   useEffect(() => {
     async function loadDiscounts() {
@@ -207,7 +144,7 @@ export function BookingsPanel() {
 
         if (data.discounts) {
           const discountsMap: { [key: string]: { roomId: number, percentage: number } } = {};
-          data.discounts.forEach((discount: any) => {
+          data.discounts.forEach((discount: { discount_date: string; room_id: number; percentage: number }) => {
             const dateKey = discount.discount_date;
             const roomId = discount.room_id;
             // Only add valid discounts with proper room_id
@@ -297,8 +234,8 @@ export function BookingsPanel() {
           setRooms(data.rooms || []);
           setBookings(data.bookings || []);
         }
-      } catch (e: any) {
-        console.warn("Unable to load bookings:", e.message);
+      } catch (e: unknown) {
+        console.warn("Unable to load bookings:", e instanceof Error ? e.message : String(e));
         if (isMounted) {
           setError(
             "Bookings cannot be read with the current Supabase policies. You can still create new bookings via the public website."
@@ -546,6 +483,23 @@ export function BookingsPanel() {
   const handleChange = (field: keyof BookingFormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
+  // Auto-set times for the Hall based on selected package
+  useEffect(() => {
+    const roomTitle = rooms.find(r => r.id === Number(form.room_id))?.title.toLowerCase() || "";
+    if (roomTitle.includes("multipurpose hall") && form.package_name) {
+      if (form.package_name.includes("8 a.m. - 6 p.m.")) {
+        if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
+        if (form.check_out_time !== "18:00") handleChange("check_out_time", "18:00");
+      } else if (form.package_name.includes("8 a.m. - 10 p.m.")) {
+        if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
+        if (form.check_out_time !== "22:00") handleChange("check_out_time", "22:00");
+      } else if (form.package_name.includes("Overnight Stay")) {
+        if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
+        if (form.check_out_time !== "12:00") handleChange("check_out_time", "12:00");
+      }
+    }
+  }, [form.package_name, form.room_id]);
+
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -616,8 +570,8 @@ export function BookingsPanel() {
   };
 
   const handleEdit = (booking: BookingRow) => {
-    let checkInTime = booking.check_in_time || "15:00";
-    let checkOutTime = booking.check_out_time || "12:00";
+    const checkInTime = booking.check_in_time || "15:00";
+    const checkOutTime = booking.check_out_time || "12:00";
     let purePackageName = booking.package_name || "Basic Package";
 
     // Clean package name if it still contains the legacy "In: XX, Out: YY" string
@@ -888,58 +842,6 @@ export function BookingsPanel() {
             →
           </button>
         </div>
-      </div>
-
-      <div className="mb-4 flex flex-col gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
-        <div className="flex flex-wrap items-center gap-2 justify-between">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={`inline-flex items-center rounded-full px-2.5 py-1 font-semibold border ${msStatus?.connected ? 'border-green-200 bg-green-50 text-green-700' : 'border-amber-200 bg-amber-50 text-amber-700'}`}>
-              {msStatus?.connected ? `Microsoft: Connected${msStatus.account_upn ? ` (${msStatus.account_upn})` : ''}` : 'Microsoft: Not connected'}
-            </span>
-            {msStatus?.connected ? (
-              <button type="button" onClick={handleDisconnectMicrosoft} disabled={msLoading} className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--surface-elevated)] disabled:opacity-60">
-                {msLoading ? 'Disconnecting…' : 'Disconnect'}
-              </button>
-            ) : (
-              <Link href="/api/auth/graph" className="rounded-full border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--surface-elevated)]">
-                Connect
-              </Link>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={handleSyncExcel}
-            disabled={syncing}
-            className="rounded-full bg-[var(--primary)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60"
-          >
-            {syncing ? 'Syncing… / Menyegerak…' : 'Sync Excel'}
-          </button>
-        </div>
-        {syncResult && (
-          <div className="text-xs space-y-1">
-            {syncResult.error ? (
-              <p className="text-red-600 font-medium">Sync error: {String(syncResult.error)}</p>
-            ) : (
-              <p className="text-[var(--text-strong)] font-medium">
-                Mendorong {syncResult.pushed ?? 0}, menarik {syncResult.pulled ?? 0}, konflik {syncResult.conflicts ?? 0}
-              </p>
-            )}
-            {Array.isArray(syncResult.warnings) && syncResult.warnings.length > 0 && (
-              <ul className="text-amber-700 list-disc pl-4">
-                {syncResult.warnings.map((w, i) => (
-                  <li key={i}>{typeof w === 'string' ? w : `row ${w.row ?? '?'}: ${w.reason ?? JSON.stringify(w)}`}</li>
-                ))}
-              </ul>
-            )}
-            {Array.isArray(syncResult.errors) && syncResult.errors.length > 0 && (
-              <ul className="text-red-700 list-disc pl-4">
-                {syncResult.errors.map((e, i) => (
-                  <li key={i}>{typeof e === 'string' ? e : `${e.step ?? 'error'}${e.bookingId ? ` #${e.bookingId}` : ''}: ${e.reason ?? JSON.stringify(e)}`}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1.4fr)]">
@@ -1320,23 +1222,6 @@ export function BookingsPanel() {
                   />
                 </label>
               </div>
-
-              {/* Auto-set times for the Hall based on selected package */}
-              {useEffect(() => {
-                const roomTitle = rooms.find(r => r.id === Number(form.room_id))?.title.toLowerCase() || "";
-                if (roomTitle.includes("multipurpose hall") && form.package_name) {
-                  if (form.package_name.includes("8 a.m. - 6 p.m.")) {
-                    if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
-                    if (form.check_out_time !== "18:00") handleChange("check_out_time", "18:00");
-                  } else if (form.package_name.includes("8 a.m. - 10 p.m.")) {
-                    if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
-                    if (form.check_out_time !== "22:00") handleChange("check_out_time", "22:00");
-                  } else if (form.package_name.includes("Overnight Stay")) {
-                    if (form.check_in_time !== "08:00") handleChange("check_in_time", "08:00");
-                    if (form.check_out_time !== "12:00") handleChange("check_out_time", "12:00");
-                  }
-                }
-              }, [form.package_name, form.room_id]) as any}
 
               <div className="grid grid-cols-1">
                 <label className={`flex flex-col gap-1.5 ${(() => {

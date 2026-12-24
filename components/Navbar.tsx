@@ -68,6 +68,7 @@ export default function Navbar() {
         <nav
             className={`nav-glass fixed top-0 left-0 right-0 z-50 ${solid ? "scrolled" : "on-media"}`}
             role="navigation"
+            style={solid ? undefined : { backgroundImage: "linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0))" }}
             aria-label={t("mainNav")}
         >
             <div className="nav-bar wrap py-4">
