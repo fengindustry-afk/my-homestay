@@ -55,7 +55,7 @@ mock_*.mjs
 
 # local tooling and scratch (not for the repo)
 nul
-pnpm-*
+pnpm-workspace.yaml
 .serena/
 graphify-out/
 docs/_superseded/
