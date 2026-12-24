@@ -52,3 +52,10 @@ check_*.mjs
 debug_*.mjs
 tmp_*.mjs
 mock_*.mjs
+
+# local tooling and scratch (not for the repo)
+nul
+pnpm-*
+.serena/
+graphify-out/
+docs/_superseded/
