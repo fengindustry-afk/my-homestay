@@ -73,9 +73,9 @@ export default function Footer() {
                     <span>{t("rights", { name: BUSINESS.name })}</span>
                     <LocaleSwitch className="footer-locale" />
                     <div className="footer-social">
-                        <a href="https://facebook.com/indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-                        <a href="https://www.instagram.com/homestaymorib" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
-                        <a href="https://www.tiktok.com/@indahmorib_" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+                        <a href="https://facebook.com/indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg></a>
+                        <a href="https://www.instagram.com/homestaymorib" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+                        <a href="https://www.tiktok.com/@indahmorib_" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.7h-3.3v13.5a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.9a6 6 0 1 0 5.1 5.9V8.9a8 8 0 0 0 4.8 1.6V7.2a4.8 4.8 0 0 1-1-.5z"/></svg></a>
                         {/*<a href="https://x.com/indahmorib" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
                         //<a href="https://youtube.com/@indahmoribhomestay" target="_blank" rel="noopener noreferrer" aria-label="YouTube">Yt</a>
                         */}
