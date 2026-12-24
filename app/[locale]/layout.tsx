@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined,
     robots: { index: true, follow: true },
-    title: { default: t("title"), template: "%s | Indah Morib Homestay" },
+    // No template: inner pages send their own absolute titles (see tests/e2e/titles.spec.ts).
+    title: t("title"),
     description: t("description"),
     keywords: t("keywords"),
     openGraph: {

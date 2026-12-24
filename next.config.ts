@@ -19,7 +19,9 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "upgrade-insecure-requests",
+  // Dev serves plain HTTP (often over Tailscale IP), so upgrading every
+  // subresource to https breaks all assets. Production keeps the directive.
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 // Mirrors the edge-hardening headers from the rawsec Nginx reverse proxy.
@@ -40,6 +42,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Dev only: lets the page hydrate when opened via the Tailscale IP. Without
+  // it Next blocks the HMR socket and React never attaches to the buttons.
+  allowedDevOrigins: ["100.109.153.14"],
   // Pin the workspace root to this project so Next.js doesn't infer it from a
   // stray parent lockfile (D:\Project 1\package-lock.json).
   turbopack: {

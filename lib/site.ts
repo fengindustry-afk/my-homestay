@@ -2,7 +2,7 @@
 // the JSON-LD and the Google Business Profile must all say the same thing.
 // No imports on purpose: scripts/seo.test.mjs loads this file directly in Node.
 
-export const SITE_URL = "https://indahmoribhomestay.vercel.app";
+export const SITE_URL = "https://indahmorib.com.my";
 
 export const BUSINESS = {
     name: "Indah Morib Homestay",

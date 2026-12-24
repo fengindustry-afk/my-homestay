@@ -43,17 +43,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { robots: { index: false, follow: false } };
   }
 
-  // The layout's title.template appends the brand; the OG title doesn't get it.
-  const title = roomTitle(room);
-  const description = roomDescription(room);
+  // Inner pages send title without the brand; the OG title matches it and og:site_name names the brand.
+  const title = roomTitle(room, locale);
+  const description = roomDescription(room, locale);
   const path = `/homestay/${id}`;
 
   return {
-    title,
+    // Inner pages carry no brand suffix (see tests/e2e/titles.spec.ts).
+    title: { absolute: title },
     description,
     alternates: localeAlternates(path, locale),
     openGraph: {
-      title: `${title} | ${BUSINESS.name}`,
+      title,
+      siteName: BUSINESS.name,
       description,
       url: localeAlternates(path, locale).canonical,
       images: room.image ? [room.image] : undefined,
@@ -72,7 +74,7 @@ export default async function HomestayPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLd(roomJsonLd(room, photos, SITE_URL)) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLd(roomJsonLd(room, photos, SITE_URL, locale)) }}
       />
       <RoomDetail room={room} photos={photos} />
     </>

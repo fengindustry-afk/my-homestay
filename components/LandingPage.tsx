@@ -31,10 +31,11 @@ export async function landingMetadata(kind: LandingKind, locale: "ms" | "en") {
     const t = await getTranslations({ locale, namespace: `Landing.${kind}` });
     const alternates = localeAlternates(LANDING[kind].path, locale);
     return {
-        title: t("title"),
+        // Inner pages carry no brand suffix (see tests/e2e/titles.spec.ts).
+        title: { absolute: t("title") },
         description: t("description"),
         alternates,
-        openGraph: { title: `${t("title")} | ${BUSINESS.name}`, description: t("description"), url: alternates.canonical, images: [LANDING[kind].image] },
+        openGraph: { title: t("title"), siteName: BUSINESS.name, description: t("description"), url: alternates.canonical, images: [LANDING[kind].image] },
     };
 }
 

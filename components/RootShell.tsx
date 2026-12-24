@@ -5,7 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
 import JsonLd from "@/components/JsonLd";
 import SmoothScroll from "@/components/SmoothScroll";
 import ScrollFX from "@/components/ScrollFX";
@@ -50,7 +49,6 @@ export default function RootShell({ lang, children }: { lang: string; children: 
           <ScrollFX />
           <ButtonFX />
           {children}
-          <WhatsAppFloat />
           <SpeedInsights />
           <Analytics />
         </ThemeProvider>

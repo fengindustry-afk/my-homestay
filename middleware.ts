@@ -20,6 +20,14 @@ function clientIp(request: NextRequest): string {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Malay is the default locale and lives at /. /ms is a duplicate, so send it
+  // to / with a permanent redirect (308) rather than the temporary one next-intl sends.
+  if (pathname === '/ms' || pathname.startsWith('/ms/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(3) || '/';
+    return NextResponse.redirect(url, 308);
+  }
+
   // --- Rate limit the API surface ---
   if (pathname.startsWith('/api/')) {
     sweepExpired();
